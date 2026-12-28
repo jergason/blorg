@@ -4,8 +4,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <title>
-    {%- if page.title -%}
-      {{ page.title }}
+    {%- if page.url == '/' -%}
+      {{ site.title | escape }} · {{ site.owner_name | escape }}
+    {%- elsif page.title -%}
+      {{ page.title | escape }}
     {%- else -%}
       {{ site.title }}
     {%- endif -%}
@@ -13,10 +15,6 @@
 
   {%-seo title=false-%}
   {%-feed_meta-%}
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@400;500;700;800&display=swap" />
 
   <link rel="shortcut icon" type="image/x-icon" href="{{ site.favicon | relative_url }}" />
   <link rel="stylesheet" href="{{ "/assets/css/main.css" | relative_url }}" />

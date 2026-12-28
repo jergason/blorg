@@ -1,0 +1,11 @@
+<svg width="360" height="242" viewBox="0 0 31 21" shape-rendering="crispEdges" aria-hidden="true">
+  <g fill="#231c1a">
+    <path d="M6 9H4V8H2V4h2V3h4v2H5v1h2v1h9V4h2V2h7v1h2v4h3v2h1v4h-3v2h-6v2H6v-1H4v-5h2Z"/>
+    <path class="feet" d="M6 15h4v3H8v2H4v-2h2zm12 0h3v3h3v2h-5v-2h-1Z"/>
+    <path class="feet other" d="M8 15h3v3h2v2H9v-2H8zm8 0h4v2h-2v2h-4v-2h2Z"/>
+  </g>
+  <path fill="var(--fur)" d="M6 11h2V8h9V6h3V3h4v1h2v3h-3v4h-2v2h-1v3h-9v-1H6z"/>
+  <path fill="#fff4db" d="M19 12h2v3h-2zM23 6h2v2h-2z"/>
+  <path fill="#312523" d="M16 4h5v4h-1v2h-3V8h-1zM22 5h2v2h-2zM23 9h3v4h-3z"/>
+  <path fill="#ed8168" d="M27 12h2v3h-2z"/>
+</svg>

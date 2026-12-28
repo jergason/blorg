@@ -1,8 +1,22 @@
-<div class="index">
-  {%- for post in site.posts -%}
-    <a class="row" href="{{ post.url | relative_url }}">
-      <span class="row__title">{{ post.title }}</span>
-      <span class="row__date">{{ post.date | date: "%Y-%m-%d" }}</span>
-    </a>
-  {%- endfor -%}
+<div class="register" aria-hidden="true">
+  <span>Year</span><span>Date</span><span>Writing ({{ site.posts.size }})</span><span>Words</span>
 </div>
+{% assign years = site.posts | group_by_exp: 'post', 'post.date | date: "%Y"' %}
+{% for year in years %}
+  <section class="period">
+    <div class="year"><h2>{{ year.name }}</h2></div>
+    {% for post in year.items %}
+      {% assign sketch = site.data.drawings | where: 'post', post.slug | last %}
+      <div class="row">
+        <a class="entry" href="{{ post.url | relative_url }}">
+          <time datetime="{{ post.date | date_to_xmlschema }}" aria-label="{{ post.date | date: '%B %-d, %Y' }}">{{ post.date | date: '%m.%d' }}</time>
+          <span>{{ post.title | escape }}</span>
+          <small class="words" aria-hidden="true">{{ post.content | strip_html | number_of_words }}</small>
+          {% include arrow.svg %}
+          {% if post == site.posts.first and post.pullquote %}<q>{{ post.pullquote | escape }}</q>{% endif %}
+        </a>
+        {% if sketch %}{% include drawing.html drawing=sketch post=post %}{% endif %}
+      </div>
+    {% endfor %}
+  </section>
+{% endfor %}

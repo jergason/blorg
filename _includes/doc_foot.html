@@ -1,4 +1,7 @@
-<div class="doc__foot">
-  <a class="doc__sitemap" href="{{ "/sitemap.xml" | relative_url }}">▸ Sitemap</a>
-  <span class="doc__readout">{{ include.readout }}</span>
-</div>
+<footer>
+  <a href="{{ '/' | relative_url }}">← All writing</a>
+  {% if page.previous %}<a href="{{ page.previous.url | relative_url }}"><strong>{{ page.previous.title | escape }} →</strong></a>{% endif %}
+</footer>
+{% if page.next %}
+  <a class="newer" href="{{ page.next.url | relative_url }}">Newer · {{ page.next.title | escape }} →</a>
+{% endif %}

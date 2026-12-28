@@ -1,27 +1,28 @@
 ---
 layout: default
 ---
-<div class="shell">
-  <article class="doc">
-    {%- include doc_head.html stamp="GENERAL" -%}
-
-    <nav class="crumb" aria-label="Breadcrumb">
-      <a href="{{ "/" | relative_url }}">HOME</a>
-      <span class="crumb__sep"> / </span>
-      <span class="crumb__here">{{ page.title }}</span>
-    </nav>
-
-    <div class="post-head">
-      <h1 class="post-title">{{ page.title }}</h1>
-      {%- if page.description and page.description != "" -%}
-        <p class="lede">{{ page.description }}</p>
-      {%- endif -%}
-    </div>
-
-    <div class="prose">
-      {{ content }}
-    </div>
-
-    {%- include doc_foot.html readout="PAGE" -%}
-  </article>
+<div class="reader">
+  <header>{% include doc_head.html %}</header>
+  <main id="content" tabindex="-1">
+    <article>
+      {% if page.date %}
+        <div class="stamp">
+          <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %-d, %Y' }}</time>
+          <span>{{ page.content | strip_html | number_of_words }} words</span>
+        </div>
+      {% endif %}
+      <div class="title-block">
+        <h1 id="post-title">{% if page.layout == 'about' %}About {{ site.owner_name }}{% else %}{{ page.title | escape }}{% endif %}</h1>
+      </div>
+      {% if page.layout == 'about' %}
+        <img class="portrait" alt="{{ site.owner_name }}" src="{{ '/images/headshot.jpg' | relative_url }}">
+      {% endif %}
+      <div class="prose">
+        {{ content }}
+      </div>
+      <button class="glider" hidden aria-label="Advance a glider one generation"><canvas width="90" height="42" aria-hidden="true"></canvas></button>
+    </article>
+  </main>
+  {% include doc_foot.html %}
 </div>
+<script type="module" src="{{ '/assets/js/reader.js' | relative_url }}"></script>

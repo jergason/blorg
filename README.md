@@ -8,7 +8,13 @@ It's a blog. Robots made the theme, so it's kinda janky. Sorry :(
 bundle install              # first time
 bundle exec jekyll serve    # local server at http://localhost:4000
 bundle exec jekyll build    # one-shot build into _site/
+node --test _tests/life.test.mjs  # Game of Life checks (Node 22.7+)
 ```
+
+Jekyll renders the archive and essays as HTML. The browser adds the playable
+headings and machines. A post can set `pullquote` in its front matter to
+feature a sentence while it's the newest entry. The drawings in
+`_data/drawings.yml` point to PNGs in `images/` and link back to their essays.
 
 ## Open Graph / social card workflow
 

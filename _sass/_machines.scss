@@ -1,0 +1,456 @@
+.drawing-plate {
+  grid-area: 2/2/4/3;
+  border-left: var(--thin);
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+.drawing {
+  position: relative;
+  margin: 1.45vw;
+  isolation: isolate;
+  overflow: hidden;
+  min-width: 0;
+}
+.drawing::before,
+.drawing::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 100% 1px;
+  background-repeat: no-repeat;
+  background-position: center;
+  opacity: 0.4;
+}
+.drawing::after {
+  background-size: 1px 100%;
+}
+.drawing::before {
+  z-index: -1;
+}
+.drawing-plate .drawing a.gremlin {
+  display: block;
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  overflow: visible;
+  outline-offset: 5px;
+}
+.drawing-plate .drawing a.gremlin img {
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  object-fit: contain;
+  inset: 0;
+  filter: grayscale(1) contrast(3.5);
+}
+.drawing-plate .drawing a.lobster img {
+  width: 134%;
+  height: 134%;
+  inset: -27% auto auto -21%;
+}
+.drawing-plate .drawing a.gremlin:hover img {
+  filter: contrast(1.6);
+}
+.drawing-plate .drawing a.gremlin::after {
+  content: '';
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  --cross: linear-gradient(#161616, #161616);
+  background:
+    var(--cross) left top 5px / 11px 1px,
+    var(--cross) left 5px top / 1px 11px,
+    var(--cross) right top 5px / 11px 1px,
+    var(--cross) right 5px top / 1px 11px,
+    var(--cross) left bottom 5px / 11px 1px,
+    var(--cross) left 5px bottom / 1px 11px,
+    var(--cross) right bottom 5px / 11px 1px,
+    var(--cross) right 5px bottom / 1px 11px;
+  background-repeat: no-repeat;
+}
+.figures {
+  display: flex;
+  align-items: stretch;
+  border-top: var(--thin);
+  font: var(--label-face);
+}
+.figures span {
+  margin: auto auto auto 1.35vw;
+  text-transform: uppercase;
+}
+.figures button {
+  display: grid;
+  place-items: center;
+  width: var(--rail-height);
+  height: var(--rail-height);
+  border-left: var(--thin);
+  font:
+    610 23px/1 Archivo,
+    sans-serif;
+}
+.figures button:hover {
+  background: var(--red);
+}
+
+@media (max-width: 760px) {
+  .drawing-plate {
+    grid-area: 1/2;
+    grid-template-columns: min(28vw, 122px) minmax(88px, auto);
+    grid-template-rows: auto;
+    align-items: center;
+    gap: 1vw;
+    padding-block: 8px;
+    border: 0;
+  }
+  .drawing {
+    width: 100%;
+    aspect-ratio: 1.12;
+    margin: 0;
+  }
+  .drawing:has(:focus-visible) {
+    outline: 3px solid var(--color);
+    outline-offset: 2px;
+  }
+  .figures {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(44px, 1fr));
+    border: 0;
+  }
+  .figures span {
+    grid-column: 1/-1;
+    margin: auto;
+  }
+  .figures button {
+    height: 44px;
+    width: 100%;
+    border: 0;
+  }
+}
+/* The glove telescopes out of the illustration and onto the live type. */
+.drawing-plate .device {
+  min-height: 0;
+  width: 100%;
+  position: relative;
+  z-index: 2;
+}
+@media (min-width: 761px) {
+  .drawing-plate .device {
+    align-self: stretch;
+    height: 100%;
+  }
+}
+.drawing-plate .device > svg {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.drawing-plate .device:focus-visible {
+  outline-offset: -5px;
+}
+.spring,
+.punch-rod {
+  transform-origin: 232px 134px;
+}
+.flying-cell {
+  position: fixed;
+  background: #111;
+  z-index: 4;
+  pointer-events: none;
+}
+.flying-cell:nth-of-type(4n) {
+  background: var(--red);
+}
+.drawing-plate .actuate {
+  height: auto;
+  white-space: nowrap;
+  align-self: stretch;
+  padding: 0 0.95em;
+  background: var(--red);
+  font: var(--label-face);
+  text-transform: uppercase;
+  width: auto;
+  border-left: 0;
+  border-right: var(--thin);
+}
+.drawing-plate:has(.device:hover) .actuate,
+.drawing-plate .actuate:is(:hover, :focus-visible) {
+  color: white;
+  background: #111;
+}
+[data-source] {
+  flex: auto;
+  align-self: center;
+  text-align: center;
+  text-transform: uppercase;
+  padding: 0.45em 0.2em;
+}
+[data-source]:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.drawing-plate .figures {
+  font-size: clamp(11px, 0.97vw, 15px);
+}
+.drawing-plate .figures button:focus-visible {
+  outline-offset: -3px;
+}
+.prose .speech.dented em:first-child {
+  background: var(--red);
+  color: black;
+}
+.glove-imprint {
+  position: fixed;
+  pointer-events: none;
+  z-index: 4;
+  width: clamp(100px, 15vw, 220px);
+  transform: translateY(-50%);
+}
+.glove-imprint svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.glove-imprint svg > :not(defs, .fist) {
+  display: none;
+}
+.drawing-plate .device[data-hits]::after {
+  content: '× ' attr(data-hits);
+  background: #111;
+  color: white;
+  font: var(--label-face);
+  position: absolute;
+  inset: auto 0.4em 0.4em auto;
+  padding: 0.2em 0.4em;
+}
+@media (min-width: 761px) and (max-width: 1010px) {
+  .drawing-plate:has(.device:not([hidden])) .figures {
+    grid-template-columns: 1fr 1fr 35px 35px;
+    display: grid;
+  }
+  .drawing-plate .figures button {
+    width: 100%;
+  }
+  .drawing-plate .figures .actuate {
+    padding: 0.35em 0.45em;
+    font-size: 11px;
+    white-space: normal;
+  }
+}
+@media (max-width: 760px) {
+  .drawing-plate .device {
+    aspect-ratio: 4/3;
+  }
+  .drawing-plate .actuate {
+    display: none;
+  }
+  [data-source] {
+    grid-column: 1/-1;
+    padding: 8px 0;
+    font-size: clamp(10px, 2.8vw, 13px);
+  }
+  .drawing-plate .device svg text {
+    display: none;
+  }
+}
+.http-case.empty .ingot {
+  transform: translateY(150px);
+}
+.http-case.empty .lamp {
+  fill: var(--red);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .http-case .ingot {
+    transition: transform 0.35s cubic-bezier(0.1, 0.8, 0.25, 1);
+  }
+  .http-case.empty .ingot {
+    transition-timing-function: cubic-bezier(0.6, 0, 1, 0.55);
+  }
+}
+@media (min-width: 1011px) {
+  .drawing-plate.http-case .actuate {
+    min-width: calc(6ch + 1.9em + 1px);
+  }
+}
+@media (max-width: 760px) {
+  .drawing-plate.http-case .actuate {
+    display: grid;
+    grid-column: 1/2;
+    min-height: 38px;
+    border: 0;
+    padding: 0 0.25em;
+    font-size: 11px;
+  }
+  .http-case [data-source] {
+    grid-column: 2/3;
+    display: grid;
+    place-items: center;
+    min-height: 38px;
+    padding: 0;
+  }
+}
+
+.mail-dialog {
+  position: relative;
+  background: white;
+  color: #131312;
+  border: 2px solid;
+  box-shadow: 4px 4px;
+}
+.framebar {
+  display: flex;
+  justify-content: center;
+  padding: 4px 0;
+  background: repeating-linear-gradient(180deg, black 0 2px, white 2px 4px);
+  background-clip: content-box;
+  font-size: 17px;
+  font-weight: 710;
+  letter-spacing: -0.025em;
+  border: 3px solid white;
+}
+.framebar span {
+  background: white;
+  padding: 0 0.55em;
+}
+.skull-button {
+  display: block;
+  width: min(100%, 30rem);
+  margin: 1.35em auto;
+}
+.prose .skull-button img {
+  margin: 0;
+}
+.post-inbox {
+  border: 0;
+  padding: 0;
+  overflow: visible;
+  width: min(84vw, 330px);
+  font:
+    550 18px/1.12 Archivo,
+    sans-serif;
+}
+.post-inbox::backdrop {
+  background: repeating-conic-gradient(#0006 0 25%, #eee2 0 50%) 0 0/4px 4px;
+}
+
+.post-inbox .mail-inner {
+  display: flex;
+  flex-direction: column;
+  border-top: 2px solid;
+  align-items: center;
+  text-align: center;
+  padding: 28px 10px 35px;
+}
+.post-inbox .macskull {
+  width: 92px;
+  transform: rotate(-7deg);
+}
+.post-inbox .mail-inner output {
+  font-weight: 640;
+  line-height: 1.16;
+  font-size: 23px;
+  letter-spacing: -0.045em;
+  margin: 22px 0 26px;
+}
+.post-inbox .mailbutton {
+  border: 2px solid;
+  border-radius: 5px;
+  font-weight: 600;
+  font-size: 17px;
+  padding: 7px 22px;
+  box-shadow:
+    0 0 0 2px white,
+    0 0 0 5px #141414;
+}
+.post-inbox .mailbutton:focus-visible {
+  outline-offset: 8px;
+}
+.close-mail {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 34px;
+  height: 33px;
+  display: grid;
+  place-items: center;
+}
+.close-mail::before {
+  content: '';
+  background: white;
+  width: 13px;
+  height: 13px;
+  border: 2px solid;
+  box-shadow: 0 0 0 3px white;
+}
+.close-mail:active::before {
+  background: var(--ink);
+}
+.yard {
+  position: fixed;
+  inset: auto 0 0;
+  height: 140px;
+  overflow: hidden;
+  z-index: 10;
+  pointer-events: none;
+}
+.yard span {
+  position: absolute;
+  width: calc(var(--scale) * 61px);
+  bottom: calc(4px + var(--lane) * 18px);
+  left: var(--spot);
+}
+.yard svg {
+  height: auto;
+  display: block;
+  width: 100%;
+}
+.yard .other {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .yard span {
+    left: 0;
+    animation: sprint var(--duration) linear var(--delay) both;
+  }
+  .yard svg {
+    animation: bounce 0.16s steps(2) infinite alternate;
+  }
+  .yard .feet {
+    animation: trot 0.16s steps(1) infinite;
+  }
+  .yard .other {
+    animation-direction: reverse;
+  }
+}
+@keyframes sprint {
+  from {
+    transform: translateX(-110%);
+  }
+  to {
+    transform: translateX(101vw);
+  }
+}
+@keyframes bounce {
+  to {
+    transform: translateY(-5px) rotate(-5deg);
+  }
+}
+@keyframes trot {
+  0% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}

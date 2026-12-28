@@ -1,0 +1,89 @@
+<svg viewBox="0 0 360 270" aria-hidden="true" stroke="#131312" stroke-linejoin="round" stroke-width="2.7">
+  <defs>
+    <pattern id="engrave" patternUnits="userSpaceOnUse" width="4.7" height="4.7" patternTransform="rotate(33)">
+      <path stroke="#121311" stroke-width="1.9" d="M0 0V5"/>
+    </pattern>
+    <pattern id="grip" patternUnits="userSpaceOnUse" width="8" height="8">
+      <circle cx="3" cy="3" r="1.6" fill="#111"/>
+    </pattern>
+  </defs>
+  <path d="M9 16h14m-7 -7v14m321 -7h14m-7 -7v14M9 254h14m-7 -7v14m321 -7h14m-7 -7v14" fill="none" stroke-width="1.3"/>
+  <g stroke-width="1" stroke-dasharray="9 4 2 4" opacity=".7">
+    <path d="M0 134H360M182 10V259"/>
+  </g>
+  <g fill="#f5f5ed">
+    <path d="M245 219h80l11 8v10H235v-11Z"/>
+    <path d="M235 227h101v10H235z" fill="url(#engrave)"/>
+    <path d="M253 219l12-23V63l9-10h32l8 9v138l9 19Z"/>
+    <path d="M298 54h8l8 9v136l8 19h-24Z" fill="url(#engrave)"/>
+    <path d="M269 170v30l-7 14h30v-44Z" fill="url(#grip)" stroke-width="1.4"/>
+    <path d="M244 95h73v79h-73z" />
+    <path d="M244 156h73v18h-73z" fill="url(#engrave)"/>
+    <path d="M232 86h14v96h-14zM317 106h9v52h-9z" />
+    <path d="M232 162h14v20h-14zM317 146h9v12h-9z" fill="#111"/>
+    <g stroke-width="1.6">
+      <path d="M278 53V41h14v12M280 37h10M278 66h10M255 101v51m0 10v7"/>
+      <path d="M264 113h43v35h-43z" fill="#111"/>
+      <path stroke="#fffefa" d="M268 121h33m-33 6h17m4 0h11m-32 6h33m-33 6h20"/>
+    </g>
+    <path fill="#ff4b16" d="M274 42v-9q0-7 7-7h7q7 0 7 7v9Z"/>
+    <g transform="translate(280 78)" stroke-width="1.6">
+      <circle r="5.3" fill="#f6f5ed"/>
+      <path d="M-3 3L3 -3"/>
+    </g>
+    <g transform="translate(253 225)" stroke-width="1.6">
+      <circle r="5.3" fill="#f6f5ed"/>
+      <path d="M-3 3L3 -3"/>
+    </g>
+    <g transform="translate(316 225)" stroke-width="1.6">
+      <circle r="5.3" fill="#f6f5ed"/>
+      <path d="M-3 3L3 -3"/>
+    </g>
+    <g class="punch-rod">
+      <path d="M154 119h78v30h-78z" stroke-width="2"/>
+      <path d="M155 132h76v16h-76z" stroke="none" fill="url(#engrave)"/>
+      <path d="M155 143h76v6h-76z" stroke="none" fill="#111"/>
+      <path d="M155 124h76" stroke-width="1"/>
+    </g>
+    <g class="spring" fill="none" stroke-linecap="round">
+      <path d="M161 110l6 49" stroke-width="7"/>
+      <path d="M160 111l6 46" stroke="white" stroke-width="1.6"/>
+      <path d="M172.7 110l6 49" stroke-width="7"/>
+      <path d="M171.7 111l6 46" stroke="white" stroke-width="1.6"/>
+      <path d="M184.4 110l6 49" stroke-width="7"/>
+      <path d="M183.4 111l6 46" stroke="white" stroke-width="1.6"/>
+      <path d="M196.1 110l6 49" stroke-width="7"/>
+      <path d="M195.1 111l6 46" stroke="white" stroke-width="1.6"/>
+      <path d="M207.8 110l6 49" stroke-width="7"/>
+      <path d="M206.8 111l6 46" stroke="white" stroke-width="1.6"/>
+      <path d="M219.5 110l6 49" stroke-width="7"/>
+      <path d="M218.5 111l6 46" stroke="white" stroke-width="1.6"/>
+    </g>
+    <path d="M226 103h6v62h-6zM152 103h8v62h-8z" fill="#161616"/>
+  </g>
+  <g class="fist" fill="#ff4b16" stroke-width="3.5">
+    <path d="M99 99L143 93Q151 92 153 100L162 170Q163 178 153 179L106 184Z"/>
+    <path d="M107 162l52-5 3 14q0 6-7 8l-49 6Z" fill="url(#engrave)" stroke-width="2"/>
+    <path d="M116 113l26-4 5 37-25 4Z" fill="#fff9e9" stroke-width="2"/>
+    <path d="M129 119l6-1 1 6 6-1 2 13-20 3-1-6 14-2-1-6-6 1Z" fill="#111" stroke="none"/>
+    <path d="M119 166Q102 189 71 191C41 195 22 184 18 156Q13 120 24 97C36 71 78 62 99 76Q111 83 113 106L120 152Z"/>
+    <path d="M18 154Q32 184 65 171Q62 145 88 134L115 123L119 167Q95 194 58 191Q22 191 18 154Z" fill="url(#engrave)" stroke="none"/>
+    <path d="M20 158Q28 182 60 178L67 175M111 102L107 84M103 101l-2-16" stroke-width="2.3" fill="none"/>
+    <path d="M118 122Q99 109 84 118Q60 130 50 161C43 181 59 192 76 187L115 178Q129 176 126 159Z"/>
+    <path d="M51 174Q65 184 96 170L124 152L126 167Q126 176 113 179L74 187Q54 190 51 174Z" fill="url(#engrave)" stroke-width="1.6"/>
+    <g stroke-width="1.9" fill="none" stroke-linecap="round">
+      <path d="M53 164Q63 172 79 167L109 150M96 117Q109 120 114 130l6 30M36 119Q40 136 63 136M45 123L60 129M85 74Q97 84 94 110"/>
+      <path d="M98 81q4 22 1 28m28-10 5 8m-5 49 2 12M59 169Q87 181 118 145" stroke-dasharray="3 4"/>
+    </g>
+    <path fill="#fffaf0" stroke="none" d="M32 104Q42 78 74 80Q46 85 36 107ZM58 153Q69 127 91 124Q72 132 58 153Z"/>
+  </g>
+  <g stroke-width="1.2" fill="none">
+    <path d="M90 70V40h124m-4-4 4 4-4 4M49 197v28h108M23 212h12m-7-5v10"/>
+    <circle cx="91" cy="69" r="3" fill="#111"/>
+    <circle cx="49" cy="197" r="3" fill="#111"/>
+  </g>
+  <g fill="#141412" stroke="none" font-family="Jet, monospace" font-size="13">
+    <text x="101" y="33">10 MIN.</text>
+    <text x="58" y="219">SOFT GLOVE</text>
+  </g>
+</svg>
