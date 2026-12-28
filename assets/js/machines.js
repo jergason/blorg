@@ -4,15 +4,6 @@ import { releasePugs } from './pugs.js'
 export function machines({ showError, dent, status }) {
   const gallery = document.querySelector('.drawing-plate')
   const small = matchMedia('(max-width:760px)')
-  const firstYear = document.querySelector('.year')
-  const header = gallery.parentElement
-  function place() {
-    if (small.matches && firstYear) firstYear.after(gallery)
-    else header.append(gallery)
-  }
-  place()
-  small.addEventListener('change', place)
-
   const figures = [...gallery.querySelectorAll('.device,.drawing')]
   const action = gallery.querySelector('.actuate')
   const caption = gallery.querySelector('.figures span')

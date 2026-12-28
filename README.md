@@ -11,11 +11,6 @@ bundle exec jekyll build    # one-shot build into _site/
 node --test _tests/life.test.mjs  # Game of Life checks (Node 22.7+)
 ```
 
-Jekyll renders the archive and essays as HTML. The browser adds the playable
-headings and machines. A post can set `pullquote` in its front matter to
-feature a sentence while it's the newest entry. The drawings in
-`_data/drawings.yml` point to PNGs in `images/` and link back to their essays.
-
 ## Open Graph / social card workflow
 
 `jekyll build` runs `_plugins/og_check.rb`, which warns about posts whose social card metadata is missing or likely to render badly:

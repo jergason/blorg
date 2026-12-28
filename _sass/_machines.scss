@@ -1,5 +1,5 @@
 .drawing-plate {
-  grid-area: 2/2/4/3;
+  grid-area: 1/2/3/3;
   border-left: var(--thin);
   min-width: 0;
   display: grid;
@@ -98,7 +98,7 @@
 
 @media (max-width: 760px) {
   .drawing-plate {
-    grid-area: 1/2;
+    grid-area: 3/2;
     grid-template-columns: min(28vw, 122px) minmax(88px, auto);
     grid-template-rows: auto;
     align-items: center;

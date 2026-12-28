@@ -1,6 +1,7 @@
 ---
 layout: page
 ---
+{% capture machines %}<script type="module" src="{{ '/assets/js/post-machines.js' | relative_url }}"></script>{% endcapture %}
 {% case page.slug %}
   {% when 'protocols-and-etiquette' %}
     {% capture somewhere %}<a id="http" href="{{ '/' | relative_url }}#http">somewhere</a>{% endcapture %}
@@ -8,12 +9,15 @@ layout: page
   {% when 'starting-a-new-job-and-noticing-things' %}
     {{ content | replace_first: 'pillowy soft boxing glove', '<span id="glove">pillowy soft boxing glove</span>' }}
     <template id="punch">{% include machines/glove.svg %}</template>
+    {{ machines }}
   {% when 'how-to-write-a-bug-report' %}
     {{ content | replace: 'Test Pug Release', '<span class="release">Test Pug Release</span>' }}
     {% include machines/yard.html %}
+    {{ machines }}
   {% when 'reclaiming-email' %}
     {{ content | replace_first: 'clicking rectangles', '<span id="rectangles">clicking rectangles</span>' }}
     {% include inbox.html %}
+    {{ machines }}
   {% else %}
     {{ content }}
 {% endcase %}

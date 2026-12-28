@@ -13,7 +13,7 @@ Despite having neither actual fires or actual camping, EmberCamp was rad. I
 had a few thoughts, and then used some electrons and wafers of silicon to
 transform those thoughts into words.
 
-### Ember is ready for production
+## Ember is ready for production
 Ember has been in alpha and beta for a while, with constant breaking API
 changes and lots of rough edges. The highlight of the conference was the
 [1.0 release candidate announcement](http://emberjs.com/blog/2013/02/15/ember-1-0-rc/).
@@ -21,7 +21,7 @@ No more breaking changes! Ember apps that work with 1.0 will work without
 modification until 2.0, which basically means you don't have to be a
 masochist/early adopter/hipster to use Ember in production.
 
-### Ember Data is not ready for production
+## Ember Data is not ready for production
 If you use Rails, and use the [ActiveModel::Serializers](https://github.com/rails-api/active_model_serializers)
 gem, and don't do anything crazy with your models, and are willing to spend
 lots of time reading the source, then Ember Data might be a good fit for you.
@@ -36,7 +36,7 @@ use.
 The Ember team is aware of this, and I imagine Ember Data will receive a lot
 more love after 1.0 is released, so expect it to improve.
 
-### Ember cares about the web
+## Ember cares about the web
 Yehuda Katz spent part of his talk speaking about the unique strengths of the
 web. The Ember team wants to make it easy to build apps that are better than
 desktop quality by combining the speed and interactivity of native apps with the
@@ -53,7 +53,7 @@ Also check out Trek Glowacki's talk about genuinely reusable code
 and UI elements. This is still a tough problem to solve, and it is encouraging
 to see Ember core people concerned about making the web better.
 
-### The Ember Inspector is amazing and I want to subscribe to its newsletter
+## The Ember Inspector is amazing and I want to subscribe to its newsletter
 Yehuda showed off the Ember Inspector, a plugin for the Chrome developer tools
 that makes debugging Ember and its abstractions much easier. You can inspect
 controllers by clicking on UI elements that are rendered in their context,
@@ -61,7 +61,7 @@ easily check out models and their properties, and avoid the frustration of
 endless chains of digging deep through the object graph of Ember internals. It
 looks really useful and very impressive.
 
-### It is not scary to contribute to Ember
+## It is not scary to contribute to Ember
 There are at least two core team members (Trek and Peter) who are responsible
 for making Ember easier to understand and contribute to. Peter manages GitHub
 issues and Trek is the documentation czar. If you find a bug, there are smart

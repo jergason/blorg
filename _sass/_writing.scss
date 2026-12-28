@@ -1,11 +1,9 @@
-.press > header {
+.press > main {
   display: grid;
   grid-template-columns: 72% 28%;
-  position: relative;
 }
-.masthead { grid-column: 1/-1 }
 .live-name {
-  grid-area: 2/1;
+  grid-area: 1/1;
   padding: clamp(18px,2.15vw,36px) 3.25% clamp(18px,2.15vw,36px) 0;
   &::after {
     content: '';
@@ -51,7 +49,7 @@
 }
 
 .transport {
-  grid-area: 3/1;
+  grid-area: 2/1;
   display: flex;
   border-top: var(--thin);
   button {
@@ -82,7 +80,7 @@
   input { position: absolute; inset: 0; opacity: 0; cursor: ew-resize; width: 100%; height: 100%; margin: 0 }
 }
 
-.period { position: relative; border-top: 4px solid }
+.period { grid-column: 1/-1; position: relative; border-top: 4px solid }
 .year {
   position: absolute;
   left: 0;
@@ -159,10 +157,20 @@
   .entry { grid-template-columns: 9fr minmax(0,67fr) 5fr }
 }
 @media (max-width:760px) {
-  .press > header { grid-template-columns: 100% }
-  .live-name { padding: min(3.5vw,18px) 0 }
+  .press > main {
+    grid-template-columns: minmax(0,1fr) auto;
+    align-items: center;
+  }
+  // Share the first year’s row with the gallery.
+  .drawing-plate:not([hidden]) ~ .period:first-of-type {
+    display: contents;
+    .year { grid-area: 3/1; margin: 0 }
+  }
+  .live-name { grid-column: 1/-1; padding: min(3.5vw,18px) 0 }
   .live-name::after { display: none }
   .transport {
+    grid-column: 1/-1;
+    border-bottom: 4px solid;
     display: grid;
     grid-template-columns: repeat(6,minmax(0,1fr));
     button { grid-column: span 2; border-bottom: var(--thin) }
@@ -171,13 +179,11 @@
   }
   .sweep { grid-column: 1/4; margin: 0; height: 38px }
   #generation { grid-column: 4/-1; justify-self: end }
-  .period { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center }
   .year {
     position: relative;
     top: auto;
     width: clamp(100px,30vw,145px);
     margin: 1rem 0 0;
-    &:has(+ .drawing-plate) { margin: 0 }
   }
   .row { grid-column: 1/-1; grid-template-columns: minmax(0,1fr) }
   .row:has(.gremlin) { grid-template-columns: minmax(0,1fr) clamp(70px,21vw,104px) }

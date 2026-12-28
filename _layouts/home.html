@@ -2,8 +2,8 @@
 layout: default
 ---
 <div class="press">
-  <header>
-    {% include doc_head.html index=true %}
+  <header>{% include doc_head.html index=true %}</header>
+  <main aria-label="Writing">
     <div class="live-name">
       <h1 id="name">{{ site.owner_name }}</h1>
       <button class="edit-name" hidden aria-label="Change cells in the name" aria-describedby="edit-help">
@@ -24,8 +24,6 @@ layout: default
       <span class="cell-count"></span>
     </div>
     {% include machines.html %}
-  </header>
-  <main id="content" aria-label="Writing" tabindex="-1">
     {% include post_index.html %}
     {{ content }}
   </main>

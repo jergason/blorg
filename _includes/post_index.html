@@ -1,7 +1,7 @@
 {% assign years = site.posts | group_by_exp: 'post', 'post.date | date: "%Y"' %}
 {% for year in years %}
   <section class="period">
-    <div class="year"><h2>{{ year.name }}</h2></div>
+    <div class="year"{% if forloop.first %} id="content" tabindex="-1"{% endif %}><h2>{{ year.name }}</h2></div>
     {% for post in year.items %}
       {% assign sketch = site.data.drawings | where: 'post', post.slug | last %}
       <div class="row">
