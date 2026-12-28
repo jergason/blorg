@@ -48,15 +48,11 @@
   width: 100%;
   object-fit: contain;
   inset: 0;
-  filter: grayscale(1) contrast(3.5);
 }
 .drawing-plate .drawing a.lobster img {
   width: 134%;
   height: 134%;
   inset: -27% auto auto -21%;
-}
-.drawing-plate .drawing a.gremlin:hover img {
-  filter: contrast(1.6);
 }
 .drawing-plate .drawing a.gremlin::after {
   content: '';

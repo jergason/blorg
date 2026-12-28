@@ -6,10 +6,7 @@ layout: default
   <main id="content" tabindex="-1">
     <article>
       {% if page.date %}
-        <div class="stamp">
-          <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %-d, %Y' }}</time>
-          <span>{{ page.content | strip_html | number_of_words }} words</span>
-        </div>
+        <time class="stamp" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %-d, %Y' }}</time>
       {% endif %}
       <div class="title-block">
         <h1 id="post-title">{% if page.layout == 'about' %}About {{ site.owner_name }}{% else %}{{ page.title | escape }}{% endif %}</h1>

@@ -3,23 +3,16 @@
   grid-template-columns: 23% minmax(0,1fr);
 }
 .stamp {
+  display: block;
   grid-area: 1/1;
   margin-top: 3.1vw;
   line-height: 1.55;
-  span { display: block; font-weight: 400 }
 }
 .title-block {
   grid-area: 1/2;
   position: relative;
   margin-top: 3.1vw;
   min-height: calc(var(--unit) * 7);
-  &::after {
-    content: '';
-    display: block;
-    height: 7px;
-    margin-top: 3vw;
-    background: linear-gradient(to right,var(--red) 0 8%,black 8% 100%);
-  }
 }
 #post-title {
   font: 800 clamp(40px,7vw,124px)/.93 Archivo,sans-serif;
@@ -33,7 +26,7 @@
   height: 100%;
   span {
     position: absolute;
-    top: 4.6em;
+    top: 3em;
     left: -29.87%;
     white-space: nowrap;
     padding: .55em 0;
@@ -42,7 +35,7 @@
   }
   &:is(:hover,:focus-visible) span { color: var(--color); text-decoration-thickness: 2px }
 }
-.portrait { grid-area: 2/1; width: 82%; filter: grayscale(1); margin-top: 3.2vw }
+.portrait { grid-area: 2/1; width: 82%; margin-top: 3.2vw }
 .prose {
   grid-area: 2/2;
   min-width: 0;
@@ -83,8 +76,7 @@
   ul, ol { padding-left: 1.3em }
   li { margin: .42em 0 }
   :is(img,video,iframe) { max-width: 100%; display: block; margin: 1.35em auto }
-  img { height: auto; max-height: min(60vh,480px); object-fit: contain; mix-blend-mode: multiply }
-  img, figure { filter: grayscale(1) }
+  img { height: auto; max-height: min(60vh,480px); object-fit: contain }
   aside { font-size: .87em; font-style: italic }
   pre {
     background: white;
@@ -115,7 +107,7 @@
 .gif { display: grid; justify-items: center; margin: 1em auto }
 .gif :is(img,canvas) {
   grid-area: 1/1; margin: 0; width: auto; height: auto; max-width: 100%;
-  max-height: min(60vh,480px); object-fit: contain; mix-blend-mode: multiply;
+  max-height: min(60vh,480px); object-fit: contain;
 }
 .gif button { margin-top: .45em; padding: 6px; font: 14px Jet,monospace; color: var(--color); text-decoration: underline }
 .glider { grid-column: 2; margin: clamp(25px,3vw,56px) 0; text-align: left; width: fit-content; color: var(--color) }
@@ -124,7 +116,6 @@
 @media (max-width:760px) {
   .reader article { display: block }
   .stamp { margin-top: 1em }
-  .stamp span { display: inline; margin-left: 2em }
   .title-block { min-height: 0; margin-top: 1em }
   .title-block:has(.replay-title:not([hidden])) { margin-bottom: 56px }
   .replay-title span { inset: calc(100% + 9px) auto auto 0; font-size: 13px }
