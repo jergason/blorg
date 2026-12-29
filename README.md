@@ -4,9 +4,22 @@ It's a blog. Robots made the theme, so it's kinda janky. Sorry :(
 
 ## Dev
 
+Run `bin/dev` with Ruby 3.3 to serve the blog at [localhost:4000](http://localhost:4000).
+It installs missing gems and skips social card warnings. Use `bin/dev --drafts`
+to preview drafts.
+
+For a fresh Mac with Homebrew and zsh, run this once.
+
+```sh
+brew install ruby@3.3
+echo 'export PATH="$(brew --prefix ruby@3.3)/bin:$PATH"' >> ~/.zshrc
+exec zsh
+```
+
+Other commands
+
 ```bash
-bundle install              # first time
-bundle exec jekyll serve    # local server at http://localhost:4000
+bundle exec jekyll serve    # include social card warnings
 bundle exec jekyll build    # one-shot build into _site/
 ```
 
