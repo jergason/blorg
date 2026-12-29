@@ -1,0 +1,12 @@
+- machine: glove
+  file: glove
+  action: Punch
+  post: starting-a-new-job-and-noticing-things
+- machine: http
+  file: http
+  action: Steal HTTP
+  post: protocols-and-etiquette
+- machine: pugs
+  file: dispenser
+  action: Test pug release
+  post: how-to-write-a-bug-report

@@ -1,6 +1,18 @@
 {%- assign drawing = include.drawing -%}
 {%- assign key = drawing.file | split: '/' | last -%}
-<a class="gremlin {{ key }}" href="{{ include.post.url | relative_url }}#{{ key }}" title="{{ include.post.title | escape }}">
+{%- assign title = include.post.title | escape -%}
+{%- capture href -%}{{ include.post.url | relative_url }}#{{ key }}{%- endcapture -%}
+{%- capture image -%}
   <img src="{{ drawing.file | prepend: '/images/' | append: '.png' | relative_url }}" alt="{{ drawing.alt | escape }}" loading="lazy">
-  <span class="sr"> in {{ include.post.title | escape }}</span>
-</a>
+{%- endcapture -%}
+{% if include.gallery %}
+  <a class="figure" href="{{ href }}" hidden>
+    <span class="drawing" data-drawing="{{ key }}">{{ image }}</span>
+    <span class="source">{{ title }}</span>
+  </a>
+{% else %}
+  <a class="gremlin {{ key }}" href="{{ href }}" title="{{ title }}">
+    {{ image }}
+    <span class="sr"> in {{ title }}</span>
+  </a>
+{% endif %}

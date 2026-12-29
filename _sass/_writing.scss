@@ -63,9 +63,6 @@
   }
   [data-play] { background: var(--red); min-width: 8.2em }
 }
-#generation, .cell-count { margin: auto .98vw auto 0; white-space: nowrap; text-align: right }
-#generation { min-width: 13ch }
-.cell-count { padding-left: .98vw; border-left: var(--thin); min-width: calc(17ch + .98vw) }
 .sweep {
   position: relative;
   flex: 1;
@@ -124,7 +121,6 @@
   &:is(:hover,:focus-visible) {
     color: white;
     background: black;
-    .arrow { transform: rotate(-45deg); color: var(--red) }
   }
 }
 .gremlin {
@@ -153,7 +149,6 @@
 .year + .row .gremlin { margin-top: 6vw }
 
 @media (max-width:1040px) {
-  .cell-count { display: none }
   .entry { grid-template-columns: 9fr minmax(0,67fr) 5fr }
 }
 @media (max-width:760px) {
@@ -172,13 +167,12 @@
     grid-column: 1/-1;
     border-bottom: 4px solid;
     display: grid;
-    grid-template-columns: repeat(6,minmax(0,1fr));
-    button { grid-column: span 2; border-bottom: var(--thin) }
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    button { border-bottom: var(--thin) }
     [data-play] { min-width: 0 }
     [data-reset] { border-right: 0 }
   }
-  .sweep { grid-column: 1/4; margin: 0; height: 38px }
-  #generation { grid-column: 4/-1; justify-self: end }
+  .sweep { grid-column: 1/-1; margin: 0; height: 38px }
   .year {
     position: relative;
     top: auto;

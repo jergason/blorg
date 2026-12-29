@@ -7,8 +7,6 @@ const canvas = edit.querySelector('canvas')
 const play = document.querySelector('[data-play]')
 const scrub = document.querySelector('.scrub')
 const ticks = document.querySelectorAll('.sweep i')
-const display = document.querySelector('#generation')
-const population = document.querySelector('.cell-count')
 const status = document.querySelector('#life-status')
 const name = seedLines(nameRows)
 const error = seedLines(errorRows)
@@ -20,8 +18,6 @@ let timer
 
 function paint() {
   draw(canvas, { ...seed, cells }, true)
-  display.textContent = 'Generation ' + generation
-  population.textContent = cells.reduce((sum, cell) => sum + cell, 0).toLocaleString('en-US') + ' live cells'
   scrub.value = generation
   ticks.forEach((tick, i) => {
     tick.classList.toggle('past', i < generation)
@@ -43,6 +39,9 @@ function paint() {
 }
 
 const settled = () => !edited && generation >= lastGeneration
+function announceGeneration() {
+  status.textContent = 'Generation ' + generation
+}
 function stop() {
   clearInterval(timer)
   timer = null
@@ -56,7 +55,7 @@ function tick() {
   advance()
   if (settled() || (edited && cells.every((cell, i) => cell === previous[i]))) stop()
   paint()
-  if (!timer) status.textContent = display.textContent
+  if (!timer) announceGeneration()
 }
 function seek(at) {
   stop()
@@ -88,7 +87,7 @@ play.onclick = () => {
     stop()
     paint()
   }
-  status.textContent = display.textContent
+  announceGeneration()
 }
 scrub.oninput = () => seek(scrub.valueAsNumber)
 document.querySelector('[data-step]').onclick = () => {
@@ -97,7 +96,7 @@ document.querySelector('[data-step]').onclick = () => {
 }
 document.querySelector('[data-reset]').onclick = () => {
   seek(0)
-  status.textContent = display.textContent
+  announceGeneration()
 }
 
 let x = 6 * patchSize + 3,

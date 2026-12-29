@@ -4,12 +4,12 @@ import { releasePugs } from './pugs.js'
 export function machines({ showError, dent, status }) {
   const gallery = document.querySelector('.drawing-plate')
   const small = matchMedia('(max-width:760px)')
-  const figures = [...gallery.querySelectorAll('.device,.drawing')]
-  const action = gallery.querySelector('.actuate')
-  const caption = gallery.querySelector('.figures span')
-  const sources = gallery.querySelectorAll('[data-source]')
-  const glove = figures[0]
+  const figures = [...gallery.querySelectorAll('.figure')]
+  const gloveButton = gallery.querySelector('[data-machine="glove"]')
+  const punchLabel = gloveButton.querySelector('span')
   const cabinet = gallery.querySelector('[data-machine="http"]')
+  const cabinetLabel = cabinet.querySelector('span')
+  const stealLabel = cabinetLabel.textContent
   const animations = new Set()
   let selected = 0,
     total = 0,
@@ -17,29 +17,23 @@ export function machines({ showError, dent, status }) {
 
   function display(n) {
     stop()
-    if (gallery.classList.contains('empty')) setMissing(false, false)
+    if (cabinet.classList.contains('empty')) setMissing(false, false)
     const count = figures.length
     selected = (n + count) % count
     const current = figures[selected]
-    const kind = current.dataset.machine
     const sketch = current.querySelector('img')
     if (sketch) sketch.loading = 'eager'
     figures.forEach((figure) => (figure.hidden = figure !== current))
-    sources.forEach((link) => (link.hidden = link.dataset.source !== kind))
-    delete glove.dataset.hits
-    action.hidden = !kind
-    if (kind) action.textContent = current.dataset.action
-    gallery.classList.toggle('http-case', current === cabinet)
-    caption.classList.toggle('sr', Boolean(kind))
-    caption.textContent = kind
-      ? current.getAttribute('aria-label')
-      : 'Fig. ' + String(selected + 1).padStart(2, '0') + ' / ' + String(count).padStart(2, '0')
+    delete punchLabel.dataset.hits
+    if (!gallery.hidden) {
+      const description = sketch ? sketch.alt : current.querySelector('.device span').textContent
+      status.textContent = description + '. ' + current.querySelector('.source').textContent
+    }
   }
 
   function setMissing(gone, animate = true) {
-    gallery.classList.toggle('empty', gone)
-    action.textContent = gone ? 'Put' : 'Delete'
-    cabinet.setAttribute('aria-label', action.textContent + ' the aluminum block marked HTTP — 13 · Al')
+    cabinet.classList.toggle('empty', gone)
+    cabinetLabel.textContent = gone ? 'Return HTTP' : stealLabel
     showError(gone, animate)
   }
 
@@ -54,7 +48,7 @@ export function machines({ showError, dent, status }) {
     animation.onfinish = () => animations.delete(animation)
     return animation
   }
-  function strike(gloveButton) {
+  function strike() {
     stop()
     total++
     const turn = stamp
@@ -118,7 +112,7 @@ export function machines({ showError, dent, status }) {
     }
     if (!motion.matches) {
       impact()
-      gloveButton.dataset.hits = total
+      punchLabel.dataset.hits = total
       return
     }
     const frames = [
@@ -151,17 +145,16 @@ export function machines({ showError, dent, status }) {
     }
     setTimeout(impact, 120)
   }
-  glove.onclick = () => strike(glove)
-  cabinet.onclick = () => setMissing(!gallery.classList.contains('empty'))
+  gloveButton.onclick = strike
+  cabinet.onclick = () => setMissing(!cabinet.classList.contains('empty'))
   gallery.querySelector('[data-machine="pugs"]').onclick = () => {
     releasePugs(5)
     status.textContent = 'Five pugs released.'
   }
-  action.onclick = () => figures[selected].click()
   gallery.querySelector('[data-next]').onclick = () => display(selected + 1)
   gallery.querySelector('[data-prev]').onclick = () => display(selected - 1)
   motion.addEventListener('change', stop)
   small.addEventListener('change', stop)
-  display(location.hash === '#http' ? figures.indexOf(cabinet) : 0)
+  display(location.hash === '#http' ? figures.indexOf(cabinet.closest('.figure')) : 0)
   gallery.hidden = false
 }

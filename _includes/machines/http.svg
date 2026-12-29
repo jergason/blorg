@@ -25,9 +25,7 @@
     <g transform="translate(12 18)" stroke-width="1.6">
   <circle r="5.2" fill="#f6f5ee"/><path d="M-3 3L3 -3"/></g><g transform="translate(204 18)" stroke-width="1.6">
   <circle r="5.2" fill="#f6f5ee"/><path d="M-3 3L3 -3"/></g>
-    <rect x="28" y="6" width="77" height="25" fill="#f8f8f2"/>
-    <text x="36" y="23.5" fill="#111" stroke="none" font-family="Jet,monospace" font-size="14">13 · Al</text>
-    <path d="M117 10h42m-42 5h42m-42 5h42m-42 5h42"/>
+    <path d="M28 10h131m-131 5h131m-131 5h131m-131 5h131"/>
     <circle cx="178" cy="18" r="10" fill="#111"/>
     <circle class="lamp" cx="178" cy="18" r="6" stroke="none" fill="#faf9f3"/>
   </g>

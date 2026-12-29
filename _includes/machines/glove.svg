@@ -77,13 +77,4 @@
     </g>
     <path fill="#fffaf0" stroke="none" d="M32 104Q42 78 74 80Q46 85 36 107ZM58 153Q69 127 91 124Q72 132 58 153Z"/>
   </g>
-  <g stroke-width="1.2" fill="none">
-    <path d="M90 70V40h124m-4-4 4 4-4 4M49 197v28h108M23 212h12m-7-5v10"/>
-    <circle cx="91" cy="69" r="3" fill="#111"/>
-    <circle cx="49" cy="197" r="3" fill="#111"/>
-  </g>
-  <g fill="#141412" stroke="none" font-family="Jet, monospace" font-size="13">
-    <text x="101" y="33">10 MIN.</text>
-    <text x="58" y="219">SOFT GLOVE</text>
-  </g>
 </svg>

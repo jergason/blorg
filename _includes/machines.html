@@ -1,25 +1,20 @@
 <div class="drawing-plate" role="group" aria-label="Machines and drawings" hidden>
-  <button class="device" data-machine="glove" data-action="Punch" aria-label="Punch — 10 min. Soft glove">
-    {% include machines/glove.svg %}
-  </button>
-  <button class="device" data-machine="http" data-action="Delete" aria-label="Delete the aluminum block marked HTTP — 13 · Al" hidden>
-    {% include machines/http.svg %}
-  </button>
-  <button class="device" data-machine="pugs" data-action="Test pug release" aria-label="Test pug release" hidden>
-    {% include machines/dispenser.svg %}
-  </button>
-  {% for sketch in site.data.drawings %}
-    {% assign essay = site.posts | where: 'slug', sketch.post | first %}
-    {% if essay %}
-      <div class="drawing" hidden>{% include drawing.html drawing=sketch post=essay %}</div>
+  {% assign figures = site.data.machines | concat: site.data.drawings %}
+  {% for figure in figures %}
+    {% assign essay = site.posts | where: 'slug', figure.post | first %}
+    {% if figure.machine %}
+      <div class="figure" hidden>
+        <button class="device" data-machine="{{ figure.machine }}">
+          {% include machines/{{ figure.file }}.svg %}
+          <span>{{ figure.action }}</span>
+        </button>
+        <a class="source" href="{{ essay.url | relative_url }}#{{ figure.machine }}">{{ essay.title | escape }}</a>
+      </div>
+    {% elsif essay %}
+      {% include drawing.html drawing=figure post=essay gallery=true %}
     {% endif %}
   {% endfor %}
   <div class="figures">
-    <button class="actuate">Punch</button>
-    <a href="{% post_url 2019-03-16-starting-a-new-job-and-noticing-things %}#glove" data-source="glove">Desk puncher ↗</a>
-    <a href="{% post_url 2019-08-24-protocols-and-etiquette %}#http" data-source="http" hidden>HTTP ↗</a>
-    <a href="{% post_url 2019-05-01-how-to-write-a-bug-report %}#pugs" data-source="pugs" hidden>Pugs ↗</a>
-    <span aria-live="polite"></span>
     <button aria-label="Previous figure" data-prev>←</button>
     <button aria-label="Next figure" data-next>→</button>
   </div>
