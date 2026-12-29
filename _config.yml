@@ -31,7 +31,6 @@ future: false
 highlighter: rouge
 
 plugins:
-  - jekyll-feed
   - jekyll-seo-tag
 
 # social/og config for jekyll-seo-tag
