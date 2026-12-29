@@ -3,6 +3,7 @@
 @use "writing";
 @use "reader";
 @use "machines";
+@use "appearance";
 
 @font-face {
   font-family: Archivo;
@@ -29,23 +30,52 @@
   }
 }
 
+// Press
 :root {
-  --red: #ff4b16;
-  --ground: #f5f5ed;
-  --ink: #10100f;
-  --color: #a32c05;
+  color-scheme: light;
+  background: var(--ground);
+  color: var(--ink);
+  --ground: #fff;
+  --ink: #101013;
+  --cell: #e6e6e8;
+  --tick: #d4d4d8;
+  --past: var(--ink);
+  --accent: #cb0028;
+  --on-accent: #fff;
+  --color: #ae0022;
+  --print: #ff2541;
+  --stock: #fff;
   --unit: clamp(13px, 1.02vw, 17px);
-  --thin: 1px solid #151513;
+  --thin: 1px solid var(--ink);
   --heavy: clamp(5px, .54vw, 10px) solid;
   --label-face: 700 var(--unit)/1.2 Jet, monospace;
   --rail-height: clamp(43px, 3.75vw, 64px);
 }
 
+@mixin terminal {
+  color-scheme: dark;
+  --ground: #081710;
+  --ink: #c7fbda;
+  --cell: #163526;
+  --tick: #254933;
+  --past: #9acbae;
+  --accent: #49ff8c;
+  --on-accent: #001908;
+  --color: var(--accent);
+  --print: var(--accent);
+  --stock: var(--ink);
+}
+
+@media screen {
+  :root[data-theme="dark"] { @include terminal }
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme]) { @include terminal }
+}
+
 * { box-sizing: border-box }
 body, h1, h2, h3, p, blockquote, figure { margin: 0 }
 body {
-  background: var(--ground);
-  color: var(--ink);
   font-family: Archivo, "Helvetica Neue", Arial, sans-serif;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -60,7 +90,7 @@ button {
   cursor: pointer;
 }
 [hidden] { display: none !important }
-::selection { color: #000; background: #ffad83 }
+::selection { color: var(--on-accent); background: var(--accent) }
 :focus-visible { outline: 3px solid var(--color); outline-offset: 4px }
 .sr, .skip:not(:focus) {
   position: absolute;
@@ -75,8 +105,8 @@ button {
   inset: 10px auto auto 10px;
   z-index: 20;
   font-weight: 650;
-  background: black;
-  color: white;
+  background: var(--ink);
+  color: var(--ground);
   padding: 12px 18px;
 }
 
@@ -103,8 +133,8 @@ button {
   height: 1.05em;
   padding: .16em;
   box-sizing: content-box;
-  color: black;
-  background: var(--red);
+  color: var(--on-accent);
+  background: var(--accent);
 }
 .links, .social, .newer, .transport, .stamp, .replay-title {
   font: var(--label-face);

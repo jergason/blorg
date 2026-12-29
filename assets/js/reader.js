@@ -11,6 +11,7 @@ function glider(button) {
       if (v) ctx.fillRect((i % 15) * 6, Math.floor(i / 15) * 6, 5, 5)
     })
   }
+  window.addEventListener('themechange', paint)
   button.hidden = false
   button.onclick = () => {
     cells = evolve(cells, 15, 7)

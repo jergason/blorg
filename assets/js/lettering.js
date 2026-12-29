@@ -21,12 +21,12 @@ function prepare(canvas, width, height) {
 export function draw(canvas, { cells, w, h }, grid = false) {
   const ctx = prepare(canvas, w * unit, h * unit)
   if (grid) {
-    ctx.fillStyle = '#deded5'
+    ctx.fillStyle = getComputedStyle(canvas).getPropertyValue('--cell')
     for (let y = 0; y < canvas.height; y += size) {
       for (let x = 0; x < canvas.width; x += size) ctx.fillRect(x, y, size - 1, size - 1)
     }
   }
-  ctx.fillStyle = '#000'
+  ctx.fillStyle = getComputedStyle(canvas).color
   const edge = grid ? size - 1 : size
   for (let y = 0; y < h; y += patchSize) {
     for (let x = 0; x < w; x += patchSize) {
@@ -78,6 +78,7 @@ export function typeset(heading) {
     replay.hidden = !motion.matches
     const lines = rows()
     const ctx = prepare(canvas, Math.max(...lines.map((row) => row.length)) * size, lines.length * size)
+    ctx.fillStyle = getComputedStyle(canvas).color
     lines.forEach((row, y) =>
       [...row].forEach((bit, x) => {
         if (bit === '1') ctx.fillRect(x * size, y * size, size, size)
@@ -96,6 +97,15 @@ export function typeset(heading) {
     }, 70)
   }
   finish()
+  // Recolor the current frame without restarting a replay.
+  window.addEventListener('themechange', () => {
+    const ctx = canvas.getContext('2d')
+    ctx.save()
+    ctx.globalCompositeOperation = 'source-in'
+    ctx.fillStyle = getComputedStyle(canvas).color
+    ctx.fillRect(0, 0, canvas.width, canvas.height)
+    ctx.restore()
+  })
   if (!year) narrow.addEventListener('change', finish)
   motion.addEventListener('change', finish)
   document.addEventListener('visibilitychange', () => {

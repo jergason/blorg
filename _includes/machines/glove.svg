@@ -7,11 +7,11 @@
       <circle cx="3" cy="3" r="1.6" fill="#111"/>
     </pattern>
   </defs>
-  <path d="M9 16h14m-7 -7v14m321 -7h14m-7 -7v14M9 254h14m-7 -7v14m321 -7h14m-7 -7v14" fill="none" stroke-width="1.3"/>
-  <g stroke-width="1" stroke-dasharray="9 4 2 4" opacity=".7">
+  <path d="M9 16h14m-7 -7v14m321 -7h14m-7 -7v14M9 254h14m-7 -7v14m321 -7h14m-7 -7v14" fill="none" stroke="var(--ink)" stroke-width="1.3"/>
+  <g stroke="var(--ink)" stroke-width="1" stroke-dasharray="9 4 2 4" opacity=".7">
     <path d="M0 134H360M182 10V259"/>
   </g>
-  <g fill="#f5f5ed">
+  <g fill="var(--stock)">
     <path d="M245 219h80l11 8v10H235v-11Z"/>
     <path d="M235 227h101v10H235z" fill="url(#engrave)"/>
     <path d="M253 219l12-23V63l9-10h32l8 9v138l9 19Z"/>
@@ -26,17 +26,17 @@
       <path d="M264 113h43v35h-43z" fill="#111"/>
       <path stroke="#fffefa" d="M268 121h33m-33 6h17m4 0h11m-32 6h33m-33 6h20"/>
     </g>
-    <path fill="#ff4b16" d="M274 42v-9q0-7 7-7h7q7 0 7 7v9Z"/>
+    <path fill="var(--print)" d="M274 42v-9q0-7 7-7h7q7 0 7 7v9Z"/>
     <g transform="translate(280 78)" stroke-width="1.6">
-      <circle r="5.3" fill="#f6f5ed"/>
+      <circle r="5.3" fill="var(--stock)"/>
       <path d="M-3 3L3 -3"/>
     </g>
     <g transform="translate(253 225)" stroke-width="1.6">
-      <circle r="5.3" fill="#f6f5ed"/>
+      <circle r="5.3" fill="var(--stock)"/>
       <path d="M-3 3L3 -3"/>
     </g>
     <g transform="translate(316 225)" stroke-width="1.6">
-      <circle r="5.3" fill="#f6f5ed"/>
+      <circle r="5.3" fill="var(--stock)"/>
       <path d="M-3 3L3 -3"/>
     </g>
     <g class="punch-rod">
@@ -61,7 +61,7 @@
     </g>
     <path d="M226 103h6v62h-6zM152 103h8v62h-8z" fill="#161616"/>
   </g>
-  <g class="fist" fill="#ff4b16" stroke-width="3.5">
+  <g class="fist" fill="var(--print)" stroke-width="3.5">
     <path d="M99 99L143 93Q151 92 153 100L162 170Q163 178 153 179L106 184Z"/>
     <path d="M107 162l52-5 3 14q0 6-7 8l-49 6Z" fill="url(#engrave)" stroke-width="2"/>
     <path d="M116 113l26-4 5 37-25 4Z" fill="#fff9e9" stroke-width="2"/>

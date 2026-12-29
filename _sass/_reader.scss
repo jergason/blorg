@@ -77,9 +77,9 @@
   li { margin: .42em 0 }
   :is(img,video,iframe) { max-width: 100%; display: block; margin: 1.35em auto }
   img { height: auto; max-height: min(60vh,480px); object-fit: contain }
+  img[src$=".png"] { background: white }
   aside { font-size: .87em; font-style: italic }
   pre {
-    background: white;
     border-block: 2px solid;
     padding: 1em 0;
     font-size: .88em;
@@ -92,16 +92,15 @@
   code { font: .75em/1.5 Jet, monospace; letter-spacing: -.03em }
   .kd, .k, .s, .s2 { color: var(--color) }
   .social { margin-top: 2.5em }
-  #http, .glove-word { color: black; background: var(--red); padding: 0 .15em }
-  #http:hover, .glove-word:hover { color: white; background: black }
+  #http, .glove-word { color: var(--on-accent); background: var(--accent); padding: 0 .15em }
+  #http:hover, .glove-word:hover { color: var(--ground); background: var(--ink) }
   button:has(.release), .rectangle {
     font: 650 .77em/1.15 Archivo,sans-serif;
     white-space: nowrap;
     padding: .1em .36em;
     vertical-align: .1em;
     border: 1.5px solid;
-    background: white;
-    &:hover { color: white; background: black }
+    &:hover { color: var(--ground); background: var(--ink) }
   }
 }
 .gif { display: grid; justify-items: center; margin: 1em auto }

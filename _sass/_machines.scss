@@ -18,6 +18,8 @@
   min-height: 0;
 }
 .drawing {
+  background: white;
+  color: #101013;
   position: relative;
   margin: 1.45vw;
   overflow: hidden;
@@ -46,7 +48,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  --cross: linear-gradient(#161616, #161616);
+  --cross: linear-gradient(currentColor, currentColor);
   background:
     var(--cross) left top 5px / 11px 1px,
     var(--cross) left 5px top / 1px 11px,
@@ -88,7 +90,8 @@ a.figure:hover .source {
   font: 610 23px/1 Archivo, sans-serif;
 }
 .figures button:hover {
-  background: var(--red);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 a.figure:focus-visible {
   outline: none;
@@ -123,7 +126,8 @@ a.figure:focus-visible .source {
   padding: 0.15em 0.3em;
 }
 .device:is(:hover, :focus-visible) span {
-  background: var(--red);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 @media (max-width: 760px) {
@@ -165,16 +169,16 @@ a.figure:focus-visible .source {
 }
 .flying-cell {
   position: fixed;
-  background: #111;
+  background: var(--ink);
   z-index: 4;
   pointer-events: none;
 }
 .flying-cell:nth-of-type(4n) {
-  background: var(--red);
+  background: var(--print);
 }
 .prose .speech.dented em:first-child {
-  background: var(--red);
-  color: black;
+  background: var(--accent);
+  color: var(--on-accent);
 }
 .glove-imprint {
   position: fixed;
@@ -198,7 +202,7 @@ a.figure:focus-visible .source {
   transform: translateY(150px);
 }
 .device.empty .lamp {
-  fill: var(--red);
+  fill: var(--print);
 }
 @media (prefers-reduced-motion: no-preference) {
   .ingot {

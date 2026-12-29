@@ -6,5 +6,6 @@
   <nav class="links" aria-label="Main">
     <a href="{{ '/about/' | relative_url }}"{% if page.layout == 'about' %} aria-current="page"{% endif %}>About</a>
     <a href="{{ '/feed.xml' | relative_url }}">RSS {% include arrow.svg %}</a>
+    {% include appearance.html %}
   </nav>
 </div>

@@ -171,6 +171,7 @@ function firstVisit() {
   }
 }
 
+window.addEventListener('themechange', paint)
 document.querySelectorAll('.period h2').forEach(typeset)
 const autoplay = firstVisit() && motion.matches && !document.hidden
 seek(autoplay ? 0 : lastGeneration)
