@@ -1,0 +1,22 @@
+<div class="drawing-plate" role="group" aria-label="Machines and drawings" hidden>
+  {% assign figures = site.data.machines | concat: site.data.drawings %}
+  {% for figure in figures %}
+    {% assign essay = site.posts | where: 'slug', figure.post | first %}
+    {% if figure.machine %}
+      <div class="figure" hidden>
+        <button class="device" data-machine="{{ figure.machine }}">
+          {% include machines/{{ figure.file }}.svg %}
+          <span>{{ figure.action }}</span>
+        </button>
+        <a class="source" href="{{ essay.url | relative_url }}#{{ figure.machine }}">{{ essay.title | escape }}</a>
+      </div>
+    {% elsif essay %}
+      {% include drawing.html drawing=figure post=essay gallery=true %}
+    {% endif %}
+  {% endfor %}
+  <div class="figures">
+    <button aria-label="Previous figure" data-prev>←</button>
+    <button aria-label="Next figure" data-next>→</button>
+  </div>
+</div>
+{% include machines/yard.html %}

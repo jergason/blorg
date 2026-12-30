@@ -1,5 +1,11 @@
-<div class="doc__head">
-  <span class="doc__brand">{{ site.title | upcase }}</span>
-  <span class="doc__spacer"></span>
-  <span>{{ include.stamp }}</span>
+<div class="masthead">
+  <a class="brand" href="{{ '/' | relative_url }}">
+    <svg class="mark" viewBox="0 0 15 15" aria-hidden="true" fill="currentColor"><path d="M5 0h5v5H5zM10 5h5v10H0v-5h10z"/></svg>
+    {% if include.index %}{{ site.title }}{% else %}{{ site.owner_name }}{% endif %}
+  </a>
+  <nav class="links" aria-label="Main">
+    <a href="{{ '/about/' | relative_url }}"{% if page.layout == 'about' %} aria-current="page"{% endif %}>About</a>
+    <a href="{{ '/feed.xml' | relative_url }}">RSS {% include arrow.svg %}</a>
+    {% include appearance.html %}
+  </nav>
 </div>

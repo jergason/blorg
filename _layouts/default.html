@@ -1,8 +1,10 @@
 <!DOCTYPE html>
 <html lang="{{ page.lang | default: "en" }}">
   {%- include head.html -%}
-  <body>
+  <body id="top">
+    <a class="skip" href="#content">Skip to content</a>
     {{ content }}
+    <div role="status" class="sr" id="life-status"></div>
 
     {% if page.custom_js %}
       {% for js_file in page.custom_js %}

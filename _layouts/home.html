@@ -1,40 +1,32 @@
 ---
 layout: default
 ---
-{%- assign stamp = site.time | date: "%Y.%m.%d" -%}
-{%- capture readout -%}{{ site.posts.size }} ON RECORD{%- endcapture -%}
-<div class="shell shell--wide">
-  <div class="doc">
-    {%- include doc_head.html stamp=stamp -%}
-
-    <header class="hero">
-      <div class="wordmark">Jamison<br>Dance</div>
-      <div class="abstract">
-        <span class="reg reg--tl"></span>
-        <span class="reg reg--tr"></span>
-        <span class="reg reg--bl"></span>
-        <span class="reg reg--br"></span>
-        <div class="abstract__label">Abstract</div>
-        <p class="abstract__text">{{ site.description | strip_newlines }}</p>
-      </div>
-    </header>
-
-    <nav class="nav" aria-label="Main navigation">
-      <a class="nav__link" href="{{ "/" | relative_url }}">Writing</a>
-      <a class="nav__link" href="{{ "/about/" | relative_url }}">About</a>
-      <span class="nav__spacer"></span>
-      <a class="nav__link nav__link--rss" href="{{ "/feed.xml" | relative_url }}">▸ RSS</a>
-    </nav>
-
-    {%- include post_index.html -%}
-
-    <div class="elsewhere" id="links">
-      <div class="elsewhere__label">Elsewhere</div>
-      {%- include links.html -%}
+<div class="press">
+  <header>{% include doc_head.html index=true %}</header>
+  <main aria-label="Writing">
+    <div class="live-name">
+      <h1 id="name">{{ site.owner_name }}</h1>
+      <button class="edit-name" hidden aria-label="Change cells in the name">
+        <canvas width="816" height="240" aria-hidden="true"></canvas>
+      </button>
     </div>
-
-    {%- include doc_foot.html readout=readout -%}
-  </div>
+    <div class="transport" role="group" aria-label="Game of Life" hidden>
+      <button data-play>Play</button>
+      <button data-step aria-label="Step forward one generation">Step</button>
+      <button data-reset aria-label="Reset to generation zero">Reset</button>
+      <div class="sweep">
+        {% for i in (0..12) %}<i></i>{% endfor %}
+        <input type="range" min="0" max="12" class="scrub" aria-label="Generation of the original name">
+      </div>
+    </div>
+    {% include machines.html %}
+    {% include post_index.html %}
+    {{ content }}
+  </main>
+  <footer>
+    <a href="{{ '/about/' | relative_url }}">About {{ site.owner_name }}</a>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+  {% include links.html %}
 </div>
-
-{{ content }}
+<script type="module" src="{{ '/assets/js/home.js' | relative_url }}"></script>

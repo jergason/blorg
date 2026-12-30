@@ -1,69 +1,23 @@
 ---
-layout: default
+layout: page
 ---
-{%- assign stamp = page.date | date: "%Y.%m.%d" -%}
-{%- capture filed -%}FILED {{ stamp }}{%- endcapture -%}
-{%- assign mins = content | number_of_words | divided_by: 200 | plus: 1 -%}
-{%- assign words = content | number_of_words -%}
-<div class="shell">
-  <article class="doc">
-    {%- include doc_head.html stamp=filed -%}
-
-    <nav class="crumb" aria-label="Breadcrumb">
-      <a href="{{ "/" | relative_url }}">HOME</a>
-      <span class="crumb__sep"> / </span>
-      <a href="{{ "/" | relative_url }}">WRITING</a>
-      <span class="crumb__sep"> / </span>
-      <span class="crumb__here">{{ page.title }}</span>
-    </nav>
-
-    <div class="post-head">
-      <h1 class="post-title">{{ page.title }}</h1>
-      {%- if page.description and page.description != "" -%}
-        <p class="lede">{{ page.description }}</p>
-      {%- endif -%}
-    </div>
-
-    <div class="meta-strip">
-      <div class="meta-cell">
-        <div class="meta-cell__k">DATE</div>
-        <div class="meta-cell__v"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d" }}</time></div>
-      </div>
-      <div class="meta-cell">
-        <div class="meta-cell__k">READING</div>
-        <div class="meta-cell__v">~{{ mins }} MIN</div>
-      </div>
-      <div class="meta-cell">
-        <div class="meta-cell__k">{% if page.tags and page.tags.size > 0 %}TAGS{% else %}WORDS{% endif %}</div>
-        <div class="meta-cell__v">{% if page.tags and page.tags.size > 0 %}{{ page.tags | join: " · " | upcase }}{% else %}{{ words }}{% endif %}</div>
-      </div>
-    </div>
-
-    <div class="prose">
-      {{ content }}
-    </div>
-
-    {%- if page.previous or page.next -%}
-      <nav class="pager" aria-label="Post navigation">
-        {%- if page.previous -%}
-          <a class="pager__cell" href="{{ page.previous.url | relative_url }}">
-            <div class="pager__dir">← OLDER</div>
-            <div class="pager__title">{{ page.previous.title }}</div>
-          </a>
-        {%- else -%}
-          <span class="pager__cell pager__cell--empty"></span>
-        {%- endif -%}
-        {%- if page.next -%}
-          <a class="pager__cell pager__cell--next" href="{{ page.next.url | relative_url }}">
-            <div class="pager__dir">NEWER →</div>
-            <div class="pager__title">{{ page.next.title }}</div>
-          </a>
-        {%- else -%}
-          <span class="pager__cell pager__cell--empty pager__cell--next"></span>
-        {%- endif -%}
-      </nav>
-    {%- endif -%}
-
-    {%- include doc_foot.html readout="ARTICLE" -%}
-  </article>
-</div>
+{% capture machines %}<script type="module" src="{{ '/assets/js/post-machines.js' | relative_url }}"></script>{% endcapture %}
+{% case page.slug %}
+  {% when 'protocols-and-etiquette' %}
+    {% capture somewhere %}<a id="http" href="{{ '/' | relative_url }}#http">somewhere</a>{% endcapture %}
+    {{ content | replace_first: 'somewhere', somewhere }}
+  {% when 'starting-a-new-job-and-noticing-things' %}
+    {{ content | replace_first: 'pillowy soft boxing glove', '<span id="glove">pillowy soft boxing glove</span>' }}
+    <template id="punch">{% include machines/glove.svg %}</template>
+    {{ machines }}
+  {% when 'how-to-write-a-bug-report' %}
+    {{ content | replace: 'Test Pug Release', '<span class="release">Test Pug Release</span>' }}
+    {% include machines/yard.html %}
+    {{ machines }}
+  {% when 'reclaiming-email' %}
+    {{ content | replace_first: 'clicking rectangles', '<span id="rectangles">clicking rectangles</span>' }}
+    {% include inbox.html %}
+    {{ machines }}
+  {% else %}
+    {{ content }}
+{% endcase %}

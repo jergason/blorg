@@ -1,0 +1,368 @@
+.drawing-plate {
+  grid-area: 1/2/3/3;
+  border-left: var(--thin);
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+.figure {
+  grid-area: 1/1/-1/-1;
+  display: grid;
+  grid-template: subgrid / subgrid;
+}
+.drawing,
+.device {
+  grid-area: 1/1/2/-1;
+  min-width: 0;
+  min-height: 0;
+}
+.drawing {
+  background: white;
+  color: #101013;
+  position: relative;
+  margin: 1.45vw;
+  overflow: hidden;
+}
+.drawing::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat;
+  opacity: 0.4;
+}
+.drawing img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+[data-drawing="lobster"] img {
+  width: 134%;
+  height: 134%;
+  inset: -27% auto auto -21%;
+}
+.drawing::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  --cross: linear-gradient(currentColor, currentColor);
+  background:
+    var(--cross) left top 5px / 11px 1px,
+    var(--cross) left 5px top / 1px 11px,
+    var(--cross) right top 5px / 11px 1px,
+    var(--cross) right 5px top / 1px 11px,
+    var(--cross) left bottom 5px / 11px 1px,
+    var(--cross) left 5px bottom / 1px 11px,
+    var(--cross) right bottom 5px / 11px 1px,
+    var(--cross) right 5px bottom / 1px 11px;
+  background-repeat: no-repeat;
+}
+.source,
+.figures {
+  border-top: var(--thin);
+}
+.source {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  text-wrap: balance;
+  padding-inline: 0.5em;
+  font: 680 clamp(12px, 1.12vw, 18px)/1.12 Archivo, sans-serif;
+  letter-spacing: -0.02em;
+  text-decoration: underline 1px;
+  text-underline-offset: 0.18em;
+}
+a.source:hover,
+a.figure:hover .source {
+  color: var(--color);
+}
+.figures {
+  grid-area: 2/2;
+  display: flex;
+}
+.figures button {
+  width: clamp(34px, 3.75vw, 64px);
+  height: var(--rail-height);
+  border-left: var(--thin);
+  font: 610 23px/1 Archivo, sans-serif;
+}
+.figures button:hover {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+a.figure:focus-visible {
+  outline: none;
+}
+a.figure:focus-visible .source {
+  outline: 3px solid var(--color);
+}
+.drawing-plate :focus-visible,
+a.figure:focus-visible .source {
+  outline-offset: -3px;
+}
+
+/* The glove telescopes out of the illustration and onto the live type. */
+.device {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 0.85vw;
+}
+.device > svg {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+.device span {
+  font: var(--label-face);
+  text-transform: uppercase;
+  padding: 0.15em 0.3em;
+}
+.device:is(:hover, :focus-visible) span {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+@media (max-width: 760px) {
+  .drawing-plate {
+    grid-area: 3/2;
+    grid-template-columns: min(28vw, 122px) clamp(98px, 31vw, 180px);
+    grid-template-rows: minmax(54px, 1fr) 44px;
+    column-gap: 1vw;
+    padding-block: 8px;
+    border: 0;
+  }
+  .drawing,
+  .device {
+    grid-area: 1/1/-1/2;
+    margin: 0;
+    height: min(30vw, 122px);
+    align-self: center;
+  }
+  .device {
+    padding: 0;
+  }
+  .source,
+  .figures {
+    border: 0;
+  }
+  .source {
+    font-size: clamp(12px, 3.3vw, 15px);
+    padding: 0;
+  }
+  .figures button {
+    height: 44px;
+    width: 50%;
+    border: 0;
+  }
+}
+.spring,
+.punch-rod {
+  transform-origin: 232px 134px;
+}
+.flying-cell {
+  position: fixed;
+  background: var(--ink);
+  z-index: 4;
+  pointer-events: none;
+}
+.flying-cell:nth-of-type(4n) {
+  background: var(--print);
+}
+.prose .speech.dented em:first-child {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.glove-imprint {
+  position: fixed;
+  pointer-events: none;
+  z-index: 4;
+  width: clamp(100px, 15vw, 220px);
+  transform: translateY(-50%);
+}
+.glove-imprint svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.glove-imprint svg > :not(defs, .fist) {
+  display: none;
+}
+.device [data-hits]::after {
+  content: ' × ' attr(data-hits);
+}
+.device.empty .ingot {
+  transform: translateY(150px);
+}
+.device.empty .lamp {
+  fill: var(--print);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ingot {
+    transition: transform 0.35s cubic-bezier(0.1, 0.8, 0.25, 1);
+  }
+  .device.empty .ingot {
+    transition-timing-function: cubic-bezier(0.6, 0, 1, 0.55);
+  }
+}
+
+.mail-dialog {
+  position: relative;
+  background: white;
+  color: #131312;
+  border: 2px solid;
+  box-shadow: 4px 4px;
+}
+.framebar {
+  display: flex;
+  justify-content: center;
+  padding: 4px 0;
+  background: repeating-linear-gradient(180deg, black 0 2px, white 2px 4px);
+  background-clip: content-box;
+  font-size: 17px;
+  font-weight: 710;
+  letter-spacing: -0.025em;
+  border: 3px solid white;
+}
+.framebar span {
+  background: white;
+  padding: 0 0.55em;
+}
+.skull-button {
+  display: block;
+  width: min(100%, 30rem);
+  margin: 1.35em auto;
+}
+.prose .skull-button img {
+  margin: 0;
+}
+.post-inbox {
+  border: 0;
+  padding: 0;
+  overflow: visible;
+  width: min(84vw, 330px);
+  font:
+    550 18px/1.12 Archivo,
+    sans-serif;
+}
+.post-inbox::backdrop {
+  background: repeating-conic-gradient(#0006 0 25%, #eee2 0 50%) 0 0/4px 4px;
+}
+
+.post-inbox .mail-inner {
+  display: flex;
+  flex-direction: column;
+  border-top: 2px solid;
+  align-items: center;
+  text-align: center;
+  padding: 28px 10px 35px;
+}
+.post-inbox .macskull {
+  width: 92px;
+  transform: rotate(-7deg);
+}
+.post-inbox .mail-inner output {
+  font-weight: 640;
+  line-height: 1.16;
+  font-size: 23px;
+  letter-spacing: -0.045em;
+  margin: 22px 0 26px;
+}
+.post-inbox .mailbutton {
+  border: 2px solid;
+  border-radius: 5px;
+  font-weight: 600;
+  font-size: 17px;
+  padding: 7px 22px;
+  box-shadow:
+    0 0 0 2px white,
+    0 0 0 5px #141414;
+}
+.post-inbox .mailbutton:focus-visible {
+  outline-offset: 8px;
+}
+.close-mail {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 34px;
+  height: 33px;
+  display: grid;
+  place-items: center;
+}
+.close-mail::before {
+  content: '';
+  background: white;
+  width: 13px;
+  height: 13px;
+  border: 2px solid;
+  box-shadow: 0 0 0 3px white;
+}
+.close-mail:active::before {
+  background: var(--ink);
+}
+.yard {
+  position: fixed;
+  inset: auto 0 0;
+  height: 140px;
+  overflow: hidden;
+  z-index: 10;
+  pointer-events: none;
+}
+.yard span {
+  position: absolute;
+  width: calc(var(--scale) * 61px);
+  bottom: calc(4px + var(--lane) * 18px);
+  left: var(--spot);
+}
+.yard svg {
+  height: auto;
+  display: block;
+  width: 100%;
+}
+.yard .other {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .yard span {
+    left: 0;
+    animation: sprint var(--duration) linear var(--delay) both;
+  }
+  .yard svg {
+    animation: bounce 0.16s steps(2) infinite alternate;
+  }
+  .yard .feet {
+    animation: trot 0.16s steps(1) infinite;
+  }
+  .yard .other {
+    animation-direction: reverse;
+  }
+}
+@keyframes sprint {
+  from {
+    transform: translateX(-110%);
+  }
+  to {
+    transform: translateX(101vw);
+  }
+}
+@keyframes bounce {
+  to {
+    transform: translateY(-5px) rotate(-5deg);
+  }
+}
+@keyframes trot {
+  0% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}

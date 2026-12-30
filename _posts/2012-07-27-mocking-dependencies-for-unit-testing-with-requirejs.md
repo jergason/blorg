@@ -105,7 +105,7 @@ It still has some drawbacks, obviously.
 I am working on a test runner to give a nicer syntax for this kind of stuff,
 but I still have no good solution for problem 1.
 
-# Conclusion
+## Conclusion
 
 Mocking deps in requirejs sucks hard. I found a way that sortof works, but am
 still not very happy with it. Please let me know if you have any better ideas.

@@ -1,0 +1,64 @@
+.brand, .links { white-space: nowrap }
+.appearance { flex: none }
+.switch {
+  display: flex;
+  gap: 6px;
+  height: 44px;
+  min-width: 44px;
+  justify-content: center;
+  align-items: center;
+  margin: -10px -6px -10px -4px;
+}
+.appearance svg { width: 18px; height: 18px; flex: none }
+.switch::after { content: ""; border: 4px solid transparent; border-top: 5px solid; margin-block-end: -4px }
+.switch:hover, .appearance:has(:popover-open) .switch { color: var(--color) }
+.switch:focus-visible { outline: 2px solid var(--color); outline-offset:-2px }
+#appearances {
+  position: absolute;
+  inset: auto;
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  border: 2px solid var(--ink);
+  background: var(--ground);
+  box-shadow: 4px 4px var(--ink);
+  min-width: max(146px, 10em);
+}
+#appearances button {
+  display: flex;
+  width: 100%;
+  gap: 12px;
+  align-items: center;
+  padding: 0 12px;
+  min-height: max(44px, 3.1em);
+  font-size: max(13px, 1em);
+  letter-spacing: inherit;
+  text-transform: inherit;
+}
+#appearances svg { width: 16px; height: 16px }
+#appearances button + button { border-top: var(--thin) }
+#appearances button[aria-pressed=true]::after {
+  content: '';
+  margin-left: auto;
+  border-bottom: 3px solid var(--accent);
+  border-right: 3px solid var(--accent);
+  width: 5px;
+  height: 10px;
+  transform: translateY(-2px) rotate(45deg);
+}
+#appearances button:hover, #appearances button:focus-visible {
+  background: var(--ink);
+  color: var(--ground);
+}
+#appearances button:is(:hover,:focus-visible)::after { border-color: currentColor }
+#appearances button:focus-visible { outline: 2px solid currentColor; outline-offset: -5px }
+@media(max-width: 430px) {
+  .masthead .links { gap: 1.18em }
+  .appearance svg { width: 16px; height: 16px }
+  .switch { margin-inline: -6px -8px }
+}
+@media(max-width: 365px) {
+  .masthead .links { gap: .94em }
+  .switch { gap: 4px }
+}
+@media print { .appearance {display:none} }

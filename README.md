@@ -21,6 +21,7 @@ Other commands
 ```bash
 bundle exec jekyll serve    # include social card warnings
 bundle exec jekyll build    # one-shot build into _site/
+node --test _tests/life.test.mjs  # Game of Life checks (Node 22.7+)
 ```
 
 ## Open Graph / social card workflow

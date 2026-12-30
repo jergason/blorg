@@ -1,5 +1,6 @@
-<div class="chips">
-  {%- for link in site.data.menu.social -%}
-    <a class="chip" href="{{ link.url }}">{{ link.label }}</a>
-  {%- endfor -%}
-</div>
+<nav id="links" class="social" aria-label="Elsewhere">
+  {% for link in site.data.menu.social %}
+    <a href="{{ link.url }}">{{ link.label }}</a>
+  {% endfor %}
+  <a href="{{ '/sitemap.xml' | relative_url }}">Sitemap</a>
+</nav>

@@ -1,0 +1,57 @@
+<svg viewBox="0 0 360 270" aria-hidden="true" fill="none" stroke="#131312" stroke-linejoin="round" stroke-width="2.7">
+  <defs>
+    <pattern id="milled" width="11" height="3.3" patternUnits="userSpaceOnUse" patternTransform="skewY(7.1)">
+      <path d="M0 0H11" stroke-width="1" stroke="#161718"/></pattern>
+    <pattern id="shade" width="4.5" height="4.5" patternUnits="userSpaceOnUse" patternTransform="rotate(34)">
+      <path d="M0 0V5" stroke-width="3" stroke="#131312"/></pattern>
+    <clipPath id="chute"><path d="M55 30H305V152L243 189.5L55 166Z"/></clipPath>
+  </defs>
+  <path d="M9 16h14m-7 -7v14m321 -7h14m-7 -7v14M9 254h14m-7 -7v14m321 -7h14m-7 -7v14" stroke="var(--ink)" stroke-width="1.3"/>
+  <path d="M0 134H360M182 10V259" stroke="var(--ink)" stroke-width="1" stroke-dasharray="9 4 2 4" opacity=".7"/>
+  <!-- Rubber feet, vented pedestal, aperture -->
+  <g fill="#111">
+    <path d="M53 214v15l28 4 11-7v-9Zm151 18v15l28 4 11-7v-9Zm87-36v15l15 2 11-7v-9Z"/>
+  </g>
+  <g fill="var(--print)">
+    <path d="M33 180l82-50 216 27-82 50Z"/>
+    <path d="M33 180l216 27v37L33 217Z"/>
+    <path d="M249 207l82-50v37l-82 50Z"/>
+  </g>
+  <path d="M249 207l82-50v37l-82 50Z" fill="url(#shade)"/>
+  <path d="M44 176l73-44 201 25-73 44Z" fill="#f6f5ee"/>
+  <path d="M56 166l59-36 187 23-59 36.5Z" fill="#161615"/>
+  <path d="M61 166l55-33 181 21" stroke="#f8f8f2" stroke-width="1"/>
+  <g transform="matrix(1 .125 0 1 33 180)">
+    <g transform="translate(12 18)" stroke-width="1.6">
+  <circle r="5.2" fill="#f6f5ee"/><path d="M-3 3L3 -3"/></g><g transform="translate(204 18)" stroke-width="1.6">
+  <circle r="5.2" fill="#f6f5ee"/><path d="M-3 3L3 -3"/></g>
+    <path d="M28 10h131m-131 5h131m-131 5h131m-131 5h131"/>
+    <circle cx="178" cy="18" r="10" fill="#111"/>
+    <circle class="lamp" cx="178" cy="18" r="6" stroke="none" fill="#faf9f3"/>
+  </g>
+  <!-- Back seams of the vitrine -->
+  <path stroke="var(--ink)" d="M48 174l69-42 199 25M117 132V13" stroke-width="1.4" stroke-dasharray="5 3"/>
+  <g clip-path="url(#chute)">
+    <g class="ingot">
+      <path d="M72 80l49-30 166 21-49 30Z" fill="#fcfcf6"/>
+      <path d="M72 80l166 21v80L72 160Z" fill="#d4d6d4"/>
+      <path d="M72 80l166 21v80L72 160Z" fill="url(#milled)" stroke-width="1"/>
+      <path d="M238 101l49-30v80l-49 30Z" fill="#bbbdbb"/>
+      <path d="M238 101l49-30v80l-49 30Z" fill="url(#shade)"/>
+      <path d="M78 79l44-26 158 19M75 157V84l160 20M241 175v-72l43-27" stroke-width="1.6"/>
+      <path d="M85 76l27-16m-18 17 23-14m-16 14 7-4m84 15 21-13m-14 14 20-12" stroke-width="1.2"/>
+      <!-- Cast lettering -->
+      <g transform="matrix(1 .125 0 1 84 98)" fill="#101110" stroke="none">
+        <path d="M0 0h12v17h10V0h12v47H22V28H12v19H0ZM37 0h33v11H60v36H47V11H37ZM73 0h33v11H96v36H83V11H73Z"/>
+        <path fill-rule="evenodd" d="M109 0h21q13 0 13 13v6q0 12-13 12h-9v16h-12ZM121 10v11h6q4 0 4-4v-3q0-4-4-4Z"/>
+      </g>
+    </g>
+  </g>
+  <!-- Folded glass, bevels and glints -->
+  <path stroke="var(--ink)" d="M48 55l69-42 199 25-69 42ZM48 55v119l199 25V80m0 119 69-42V38"/>
+  <path stroke="var(--ink)" d="M52 171V60l191 24v110m8-3V82l61-37v108M57 54l61-37 188 24" stroke-width="1.25"/>
+  <g stroke="none" fill="#fff" opacity=".56">
+    <path d="M56 101l34-35 22 3-56 59Zm0 35 62-66 5 1-67 71Zm130 51 53-57v14l-40 44Zm17 2 36-39v5l-32 35ZM255 134l52-72v19l-52 72Z"/>
+  </g>
+  <path stroke="var(--ink)" d="M57 91l19-21M57 98l26-27m131 116 23-25m-15 26 15-16m21-57 36-50m-36 61 40-56" stroke-width="1.4"/>
+</svg>
