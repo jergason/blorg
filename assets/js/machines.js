@@ -1,7 +1,7 @@
 import { motion } from './lettering.js'
 import { releasePugs } from './pugs.js'
 
-export function machines({ showError, dent, status }) {
+export function machines({ showError, dent, dentYear, status }) {
   const gallery = document.querySelector('.drawing-plate')
   const small = matchMedia('(max-width:760px)')
   const figures = [...gallery.querySelectorAll('.figure')]
@@ -59,16 +59,15 @@ export function machines({ showError, dent, status }) {
     const svg = gloveButton.querySelector('svg')
     const glove = svg.querySelector('.fist')
     const start = glove.getBoundingClientRect()
-    const reach = start.left - rect.right + rect.width * (small.matches ? 0.25 : 0.13)
+    const [x, y] = small.matches ? [0.75, 0.5] : [0.87, 0.67]
+    const point = rect.left + x * rect.width
+    const reach = start.left - point
     const scale = svg.getScreenCTM().a
-    const lift = rect.top + rect.height * (small.matches ? 0.5 : 0.67) - (start.top + start.height / 2)
+    const lift = rect.top + rect.height * y - (start.top + start.height / 2)
     const impact = () => {
       if (turn !== stamp || !target.isConnected) return
-      if (small.matches) {
-        if (motion.matches) document.querySelector('.replay-year')?.click()
-      } else {
-        dent()
-      }
+      if (small.matches) dentYear(x, y)
+      else dent(x, y)
       status.textContent = 'Punch ' + total + '.'
       if (motion.matches) {
         animate(
@@ -76,7 +75,6 @@ export function machines({ showError, dent, status }) {
           [{ transform: 'translateX(-5px)' }, { transform: 'translateX(2px)' }, { transform: 'none' }],
           170,
         )
-        const point = rect.right - rect.width * (small.matches ? 0.25 : 0.13)
         for (let i = 0; i < 15; i++) {
           const bit = document.createElement('i')
           bit.className = 'flying-cell'
@@ -85,7 +83,7 @@ export function machines({ showError, dent, status }) {
             'left:' +
             point +
             'px;top:' +
-            (rect.top + rect.height * 0.63) +
+            (rect.top + rect.height * y) +
             'px;width:' +
             size +
             'px;height:' +

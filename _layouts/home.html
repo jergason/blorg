@@ -6,11 +6,9 @@ layout: default
   <main aria-label="Writing">
     <div class="live-name">
       <h1 id="name">{{ site.owner_name }}</h1>
-      <button class="edit-name" hidden aria-label="Change cells in the name" aria-describedby="edit-help">
+      <button class="edit-name" hidden aria-label="Change cells in the name">
         <canvas width="816" height="240" aria-hidden="true"></canvas>
       </button>
-      <div id="edit-help" class="sr">Arrows move. Shift + arrow moves one cell. Space flips cells.</div>
-      <div role="status" class="sr" id="life-status"></div>
     </div>
     <div class="transport" role="group" aria-label="Game of Life" hidden>
       <button data-play>Play</button>

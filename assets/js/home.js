@@ -1,5 +1,5 @@
-import { evolve, errorRows, lastGeneration, nameRows, patchSize, seedLines } from './life.js'
-import { draw, motion, typeset } from './lettering.js'
+import { evolve, errorRows, flip, lastGeneration, nameRows, seedLines } from './life.js'
+import { draw, editCells, motion, typeset } from './lettering.js'
 import { machines } from './machines.js'
 
 const edit = document.querySelector('.edit-name')
@@ -17,7 +17,7 @@ let edited = false
 let timer
 
 function paint() {
-  draw(canvas, { ...seed, cells }, true)
+  draw(canvas, { ...seed, cells }, { grid: true, highlight: edited && generation >= lastGeneration })
   scrub.value = generation
   ticks.forEach((tick, i) => {
     tick.classList.toggle('past', i < generation)
@@ -99,43 +99,16 @@ document.querySelector('[data-reset]').onclick = () => {
   announceGeneration()
 }
 
-let x = 6 * patchSize + 3,
-  y = 3
-function position() {
-  edit.style.setProperty('--x', ((x + 0.5) * 100) / seed.w + '%')
-  edit.style.setProperty('--y', ((y + 0.5) * 100) / seed.h + '%')
-  return 'Row ' + (y + 1) + ', column ' + (x + 1) + '.'
-}
-function flip(col, row) {
+editCells(edit, (points) => {
   edited = true
-  cells = cells.map((v, i) =>
-    Math.abs((i % seed.w) - col) < 3 && Math.abs(Math.floor(i / seed.w) - row) < 3 ? 1 - v : v,
-  )
-}
-edit.onfocus = position
-edit.onkeydown = (event) => {
-  const direction = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[event.key]
-  if (!direction || event.altKey || event.metaKey || event.ctrlKey) return
-  event.preventDefault()
-  const distance = event.shiftKey ? 1 : patchSize
-  x = Math.max(0, Math.min(seed.w - 1, x + direction[0] * distance))
-  y = Math.max(0, Math.min(seed.h - 1, y + direction[1] * distance))
-  status.textContent = position()
-}
-edit.onclick = (event) => {
-  if (event.detail) {
-    const rect = canvas.getBoundingClientRect()
-    x = Math.floor(((event.clientX - rect.left) * seed.w) / rect.width)
-    y = Math.floor(((event.clientY - rect.top) * seed.h) / rect.height)
-  }
-  flip(x, y)
+  cells = flip(cells, seed.w, points)
   paint()
-  status.textContent = 'Flipped cells. ' + position()
-}
+})
 
-function dent() {
+function dent(x, y) {
   stop()
-  for (const [dx, dy] of [
+  edited = true
+  const dents = [
     [0, 0],
     [1, 0],
     [-1, 0],
@@ -143,9 +116,8 @@ function dent() {
     [0, -1],
     [1, 1],
     [-1, -1],
-  ]) {
-    flip(Math.floor((0.87 + dx * 0.018) * seed.w), Math.floor((0.67 + dy * 0.061) * seed.h))
-  }
+  ].map(([dx, dy]) => [Math.floor((x + dx * 0.018) * seed.w), Math.floor((y + dy * 0.061) * seed.h)])
+  cells = flip(cells, seed.w, dents)
   tick()
 }
 
@@ -172,10 +144,10 @@ function firstVisit() {
 }
 
 window.addEventListener('themechange', paint)
-document.querySelectorAll('.period h2').forEach(typeset)
+const [dentYear] = Array.from(document.querySelectorAll('.period h2'), typeset)
 const autoplay = firstVisit() && motion.matches && !document.hidden
 seek(autoplay ? 0 : lastGeneration)
 document.querySelector('#name').className = 'sr'
 edit.hidden = document.querySelector('.transport').hidden = false
 if (autoplay) start()
-machines({ showError, dent, status })
+machines({ showError, dent, dentYear, status })

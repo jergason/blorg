@@ -14,8 +14,10 @@ const letters = {
 }
 export const cellsFor = (w, h, live) =>
   Uint8Array.from({ length: w * h }, (_, p) => (live(p % w, Math.floor(p / w)) ? 1 : 0))
-export function evolve(board, w, h) {
+export function evolve(board, w, h, { wrap = true } = {}) {
   return board.map((v, p) => {
+    // Leave a dead border on headings so a poke at the top stays there.
+    if (!wrap && (p < w || p >= w * (h - 1) || p % w === 0 || p % w === w - 1)) return 0
     const x = p % w,
       y = Math.floor(p / w),
       l = (x + w - 1) % w,
@@ -34,6 +36,25 @@ export function evolve(board, w, h) {
     return +(n === 3 || (n === 2 && v))
   })
 }
+
+// A solid 5×5 nib for the name. Larger marks need air between the cells
+// or the entire middle dies in one tick. A second identical stroke undoes it.
+export function flip(cells, w, points, radius = 2) {
+  const next = cells.slice()
+  for (const [x, y] of points) {
+    const random = randomStream(y * w + x)
+    const right = Math.min(w - 1, x + radius)
+    const bottom = Math.min(cells.length / w - 1, y + radius)
+    for (let row = Math.max(0, y - radius); row <= bottom; row++) {
+      for (let col = Math.max(0, x - radius); col <= right; col++) {
+        const d = (col - x) ** 2 + (row - y) ** 2
+        if (radius === 2 || d === 0 || (d <= radius ** 2 && random() < 0.25)) next[row * w + col] ^= 1
+      }
+    }
+  }
+  return next
+}
+
 const wordRows = (str) =>
   Array.from({ length: 7 }, (_, i) => Array.from(str, (ch) => letters[ch].split(' ')[i]).join('0'))
 export const randomStream = (seed) => () =>
@@ -51,6 +72,16 @@ const lifePairs = [
 ]
 export const patchSize = 8
 export const lastGeneration = 12
+
+// One printed pixel is four stable 2×2 blocks. Keep the cells behind it
+// so that any part of a finished letter can start evolving again.
+const block = (i) => [1, 2, 4, 5].includes(i)
+const dot = cellsFor(patchSize, patchSize, (x, y) => block(x) && block(y))
+const blank = new Uint8Array(patchSize * patchSize)
+const printed = (bit) => (bit === '1' ? dot : blank)
+export const matchesPatch = (cells, w, start, patch = dot) =>
+  patch.every((value, i) => cells[start + Math.floor(i / patchSize) * w + (i % patchSize)] === value)
+
 const seedPatch = (pair, filled, transpose = false) =>
   cellsFor(patchSize, patchSize, (x, y) => {
     const row = transpose ? x : y
@@ -58,15 +89,12 @@ const seedPatch = (pair, filled, transpose = false) =>
     const symbol = pair[row - 1]?.[col - 1]
     return symbol === '#' || symbol === (filled ? '+' : '-')
   })
-export function seedLines(lines) {
+function typesetLines(lines, tile) {
   const columns = Math.max(...lines.map((line) => line.length))
   const w = columns * patchSize
   const h = lines.length * patchSize
-  const choose = randomStream(2011)
-  const patches = lines.map((line) =>
-    Array.from(line.padEnd(columns, '0'), (bit) =>
-      seedPatch(lifePairs[Math.floor(choose() * lifePairs.length)], bit === '1', choose() < 0.5),
-    ),
+  const patches = lines.map((line, y) =>
+    Array.from(line.padEnd(columns, '0'), (bit, x) => tile(bit, (y * w + x) * patchSize)),
   )
   const cells = cellsFor(
     w,
@@ -77,6 +105,19 @@ export function seedLines(lines) {
       ],
   )
   return { cells, w, h }
+}
+
+export const printLines = (lines) => typesetLines(lines, printed)
+
+// Passing a live board re-seeds only the pixels that need mending.
+export function seedLines(lines, current) {
+  const choose = randomStream(2011)
+  return typesetLines(lines, (bit, start) => {
+    const pair = lifePairs[Math.floor(choose() * lifePairs.length)]
+    const transpose = choose() < 0.5
+    if (current && matchesPatch(current.cells, current.w, start, printed(bit))) return printed(bit)
+    return seedPatch(pair, bit === '1', transpose)
+  })
 }
 
 // Narrower, seven-row companion to the masthead. One byte per row, in hex.

@@ -47,7 +47,6 @@
   --stock: #fff;
   --unit: clamp(13px, 1.02vw, 17px);
   --thin: 1px solid var(--ink);
-  --heavy: clamp(5px, .54vw, 10px) solid;
   --label-face: 700 var(--unit)/1.2 Jet, monospace;
   --rail-height: clamp(43px, 3.75vw, 64px);
 }
@@ -114,7 +113,6 @@ button {
   width: min(94%,1620px);
   margin: auto;
   padding-bottom: 64px;
-  border-top: var(--heavy);
 }
 .masthead, .brand, .links, .links a {
   display: flex;
@@ -161,7 +159,63 @@ footer {
 footer a:first-child { white-space: nowrap }
 footer a + a { text-align: right; overflow-wrap: anywhere }
 .social { display: flex; flex-wrap: wrap; gap: 1em 2em }
-.letterpress canvas { display: block; width: 100%; height: auto }
+
+.edit-cells {
+  display: block;
+  position: relative;
+  width: 100%;
+  cursor: crosshair;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  canvas { display: block; width: 100%; height: auto }
+  &::after {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+    top: var(--y);
+    left: var(--x);
+    transform: translate(-50%, -50%);
+    width: 10px;
+    height: 10px;
+    border: 2px solid var(--accent);
+    box-shadow: 0 0 0 1px var(--ground);
+    opacity: 0;
+  }
+  &:focus-visible { z-index: 2 }
+  &:focus-visible::after { opacity: 1 }
+  &:focus-visible::before {
+    content: attr(aria-description);
+    position: absolute;
+    inset: auto auto -6px 0;
+    transform: translateY(100%);
+    pointer-events: none;
+    width: max-content;
+    max-width: min(88vw, 34em);
+    text-align: left;
+    font: 13px/1.4 Jet,monospace;
+    letter-spacing: normal;
+    color: var(--ground);
+    background: var(--ink);
+    padding: 8px;
+  }
+  @media (hover: hover) {
+    &:hover:not(:focus-visible)::after {
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      border: none;
+      opacity: 1;
+    }
+  }
+}
+
+.letterpress .edit-cells:focus-visible::before {
+  content: 'Arrows move. Space flips. Esc restores.';
+  top: -6px;
+  bottom: auto;
+  transform: translateY(-100%);
+}
 
 @media (max-width:760px) {
   :root { --unit: clamp(11px,2.9vw,14px) }
@@ -172,7 +226,7 @@ footer a + a { text-align: right; overflow-wrap: anywhere }
 }
 
 @media print, (forced-colors:active) {
-  .edit-name, .transport, .letterpress canvas, .replay-year, .replay-title, .drawing-plate { display: none !important }
+  .edit-cells, .transport, .replay-title, .drawing-plate { display: none !important }
   #name, .letterpress .sr { position: static; clip-path: none; white-space: normal }
   .title-block { margin-bottom: 0 }
 }
