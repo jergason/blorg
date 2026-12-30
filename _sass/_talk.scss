@@ -1,0 +1,119 @@
+.talk {
+  .slide img, .lightbox img {
+    margin: 0;
+    width: 100%;
+    max-height: none;
+  }
+  .enlarge {
+    display: block;
+    cursor: zoom-in;
+    outline: 1px solid var(--ink);
+    outline-offset: -1px;
+    &:focus-visible { outline: 3px solid var(--color); outline-offset: 3px }
+  }
+  .slide { margin-block: 1.8em 1em; break-inside: avoid }
+  .passage:first-child .slide { margin-block-start: 0 }
+  .slide + :is(h2, h3) { margin-block-start: 0 }
+  // The original charts still accompany the plain article in the feed.
+  .handloom-weavers { display: none }
+  .deck { display: none }
+  figcaption, .slide-controls {
+    display: flex;
+    align-items: center;
+    font: var(--label-face);
+    letter-spacing: -.025em;
+  }
+  figcaption { border-block-end: var(--thin) }
+  .watch {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    width: fit-content;
+    gap: .4em;
+    margin-inline-start: auto;
+    padding-inline: .85em;
+    text-decoration: none;
+    &::before {
+      content: "";
+      border-block: .36em solid transparent;
+      border-inline-start: .6em solid var(--color);
+    }
+    .arrow { width: .9em; transform: rotate(-45deg) }
+    &:hover { text-decoration: underline }
+  }
+  .lightbox {
+    background: transparent;
+    color: white;
+    padding: 0;
+    border: 0;
+    margin: auto;
+    width: min(96vw, (100dvh - 110px) * 16 / 9, 1440px);
+    max-width: none;
+    cursor: zoom-out;
+    &::backdrop { background: rgb(0 0 0 / .92) }
+    button { display: block; margin-inline-start: auto; width: 44px; height: 44px; font: 32px/1 Jet, monospace }
+  }
+}
+html:has(.lightbox[open]) { overflow: hidden }
+
+@media screen and (min-width: 56rem) and (min-height: 26rem) {
+  .prose:has(.deck:not([hidden])) {
+    grid-column: 1 / -1;
+    max-width: none;
+  }
+  .talk:has(.deck:not([hidden])) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 5%;
+    align-items: start;
+    .passage > .slide { display: none }
+    .passage:has(> h2, > h3) { margin-block-start: 2em }
+    .passage.current {
+      position: relative;
+      &::before {
+        content: "";
+        position: absolute;
+        inset-inline-start: -1em;
+        inset-block: .2em;
+        width: 3px;
+        background: var(--accent);
+      }
+    }
+    .deck {
+      position: sticky;
+      inset-block-start: clamp(16px, 40svh - 13vw, 20svh);
+      display: block;
+      width: min(100%, (100svh - 96px) * 16 / 9);
+      justify-self: end;
+      border-block-end: var(--thin);
+    }
+    .slide { margin: 0 }
+    figcaption { position: absolute; inset-inline-end: 0; inset-block-end: 0; border: 0 }
+    .watch { min-height: max(44px, var(--rail-height)); border-inline-start: var(--thin) }
+    .slide-controls {
+      margin-inline-end: 6.5em;
+      button {
+        min-height: max(44px, var(--rail-height));
+        width: max(44px, var(--rail-height));
+        display: grid;
+        place-items: center;
+        &:disabled { color: var(--tick); cursor: default }
+        &:enabled:hover { color: var(--ground); background: var(--ink) }
+      }
+      .arrow { width: 1.35em }
+      [data-back] .arrow { transform: rotate(180deg) }
+      &:dir(rtl) .arrow { scale: -1 1 }
+      .position { margin-inline: .5em; white-space: nowrap }
+    }
+    .ticks {
+      display: flex;
+      flex: 1;
+      align-items: center;
+      gap: 3px;
+      margin-inline: 1em;
+      i { flex: 1; height: .9em; background: var(--past) }
+      .current { height: 1.5em; background: var(--accent) }
+      .current ~ i { background: var(--tick) }
+    }
+  }
+}

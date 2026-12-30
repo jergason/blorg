@@ -1,0 +1,95 @@
+stage:
+  at: 163
+  alt: Cutting edge technology. Are you ready? A stage lit by blue and pink lasers.
+
+textiles:
+  at: 170
+  alt: Textiles. Britain, 1700s. A spinning wheel beside a cottage window.
+
+shirt:
+  at: 201
+  alt: A linen shirt above the steps to make it. Prepare fiber, spin yarn, weave cloth, cut and sew. Spinning is highlighted.
+
+spinning:
+  at: 310
+  alt: The mechanization of spinning. A spinning jenny, a water frame and a spinning mule.
+
+weavers:
+  at: 380
+  alt: A golden age for weavers. Estimated British cotton handloom weavers grew from 37,000 in 1780 to 240,000 in 1820.
+
+forever:
+  at: 420
+  alt: And everything was fine forever.
+
+power-loom:
+  at: 496
+  alt: 1785. The power loom is crappy. An engraving shows rows of looms in an 1835 factory.
+
+decline:
+  at: 522
+  alt: Automation improves, weavers sad. The same chart now shows 10,000 handloom weavers in 1860, down from 240,000 in 1820.
+
+recap:
+  at: 665
+  alt: Cheaper yarn leads to more weaving work, then machine weaving and less handweaving work.
+
+surprise:
+  at: 673
+  alt: The neon stage returns. This was an AI talk the whole time.
+
+gpt:
+  at: 683
+  alt: OpenAI’s June 11, 2018 post, Improving language understanding with unsupervised learning.
+
+gpus:
+  at: 816
+  alt: Eight GPUs for one whole month!
+
+spinner:
+  at: 873
+  alt: The mythical 10x spinner was still spinning. A woman with a spinning wheel sits outside a factory.
+
+complement:
+  at: 993
+  alt: How can we be complemented by AI?
+
+coding:
+  at: 1031
+  alt: Coding is substituted, software engineering is complemented. Two examples are simulations and ratcheting.
+
+scheduling:
+  at: 1040
+  alt: Four customers with different queue lengths share a fixed pool of four workers.
+
+ratchets:
+  at: 1275
+  alt: Ratchets. War-crime-level lint rules, tracking violations with eslint-seatbelt, and a daily PR ratcheting down.
+
+reichstag:
+  at: 1450
+  alt: The Reichstag in Berlin before it was wrapped. Its stone facade, windows and columns are visible.
+
+wrapped:
+  at: 1471
+  alt: Christo and Jeanne-Claude’s Wrapped Reichstag, 1995. Silver fabric traces the towers and hides the windows.
+
+time:
+  at: 1510
+  alt: “This will take a bunch of time.”
+
+late:
+  at: 1555
+  alt: I am late to my remote meetings :( A project check-in notification says the video call starts in five minutes.
+
+countdown:
+  at: 1587
+  alt: 00:42 seconds before each meeting. Drop pods streak toward the planet below.
+
+treadmill:
+  at: 1642
+  alt: Step off the treadmill. New model, new agent, new benchmark, new framework.
+
+delight:
+  at: 1742
+  alt: Make something delightful. Tell me about it. @jamison_dance. A thread loops along the bottom of the slide.

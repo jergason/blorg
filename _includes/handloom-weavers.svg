@@ -1,0 +1,14 @@
+<svg role="img" class="handloom-weavers" viewBox="0 0 394 {% if include.full %}100{% else %}66{% endif %}" width="100%" style="max-width:26em;margin:1.5em 0" font-family="Jet, monospace" font-size="17" fill="currentColor">
+  <title>Estimated British cotton handloom weavers. 1780, 37,000. 1820, 240,000{% if include.full %}. 1860, 10,000{% endif %}.</title>
+  <text y="22">1780</text>
+  <rect x="58" y="5" width="37" height="21" fill="#bd380d"/>
+  <text x="105" y="22">37,000</text>
+  <text y="56">1820</text>
+  <rect x="58" y="39" width="240" height="21" fill="#bd380d"/>
+  <text x="308" y="56">240,000</text>
+  {% if include.full %}
+  <text y="90">1860</text>
+  <rect x="58" y="73" width="10" height="21" fill="#bd380d"/>
+  <text x="78" y="90">10,000</text>
+  {% endif %}
+</svg>
