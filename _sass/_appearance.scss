@@ -53,12 +53,10 @@
 #appearances button:is(:hover,:focus-visible)::after { border-color: currentColor }
 #appearances button:focus-visible { outline: 2px solid currentColor; outline-offset: -5px }
 @media(max-width: 430px) {
-  .masthead .links { gap: 1.18em }
   .appearance svg { width: 16px; height: 16px }
   .switch { margin-inline: -6px -8px }
 }
 @media(max-width: 365px) {
-  .masthead .links { gap: .94em }
   .switch { gap: 4px }
 }
 @media print { .appearance {display:none} }

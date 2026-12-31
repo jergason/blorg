@@ -21,9 +21,9 @@
     display: flex;
     align-items: center;
     font: var(--label-face);
-    letter-spacing: -.025em;
+    font-variant-numeric: tabular-nums;
   }
-  figcaption { border-block-end: var(--thin) }
+  figcaption { border-block-end: var(--thin); letter-spacing: .04em }
   .watch {
     display: flex;
     align-items: center;
@@ -51,7 +51,7 @@
     max-width: none;
     cursor: zoom-out;
     &::backdrop { background: rgb(0 0 0 / .92) }
-    button { display: block; margin-inline-start: auto; width: 44px; height: 44px; font: 32px/1 Jet, monospace }
+    button { display: block; margin-inline-start: auto; width: 44px; height: 44px; font: 2rem/1 var(--mono) }
   }
 }
 html:has(.lightbox[open]) { overflow: hidden }
@@ -91,7 +91,7 @@ html:has(.lightbox[open]) { overflow: hidden }
     figcaption { position: absolute; inset-inline-end: 0; inset-block-end: 0; border: 0 }
     .watch { min-height: max(44px, var(--rail-height)); border-inline-start: var(--thin) }
     .slide-controls {
-      margin-inline-end: 6.5em;
+      margin-inline-end: 7.75em;
       button {
         min-height: max(44px, var(--rail-height));
         width: max(44px, var(--rail-height));

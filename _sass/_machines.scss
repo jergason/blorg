@@ -70,8 +70,7 @@
   text-align: center;
   text-wrap: balance;
   padding-inline: 0.5em;
-  font: 680 clamp(12px, 1.12vw, 18px)/1.12 Archivo, sans-serif;
-  letter-spacing: -0.02em;
+  font: 700 clamp(.75rem, 1.12vw, 1.125rem)/1.22 var(--serif);
   text-decoration: underline 1px;
   text-underline-offset: 0.18em;
 }
@@ -87,7 +86,7 @@ a.figure:hover .source {
   width: clamp(34px, 3.75vw, 64px);
   height: var(--rail-height);
   border-left: var(--thin);
-  font: 610 23px/1 Archivo, sans-serif;
+  font: 700 1.4375rem/1 var(--serif);
 }
 .figures button:hover {
   background: var(--accent);
@@ -122,6 +121,7 @@ a.figure:focus-visible .source {
 }
 .device span {
   font: var(--label-face);
+  letter-spacing: .04em;
   text-transform: uppercase;
   padding: 0.15em 0.3em;
 }
@@ -154,7 +154,7 @@ a.figure:focus-visible .source {
     border: 0;
   }
   .source {
-    font-size: clamp(12px, 3.3vw, 15px);
+    font-size: clamp(.75rem, 3.3vw, .9375rem);
     padding: 0;
   }
   .figures button {
@@ -248,9 +248,7 @@ a.figure:focus-visible .source {
   padding: 0;
   overflow: visible;
   width: min(84vw, 330px);
-  font:
-    550 18px/1.12 Archivo,
-    sans-serif;
+  font: 700 1.125rem/1.12 var(--serif);
 }
 .post-inbox::backdrop {
   background: repeating-conic-gradient(#0006 0 25%, #eee2 0 50%) 0 0/4px 4px;

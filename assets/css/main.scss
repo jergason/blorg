@@ -6,29 +6,19 @@
 @use "machines";
 @use "appearance";
 
-@font-face {
-  font-family: Archivo;
-  src: url(../fonts/archivo.woff2);
-  font-weight: 100 900;
-  font-stretch: 62% 125%;
-  font-display: swap;
-}
-@each $weight, $suffix, $italic in (400, Regular, Italic), (700, Bold, BoldItalic) {
+@each $style, $file in (normal: Vollkorn, italic: Vollkorn-Italic) {
   @font-face {
-    font-family: Jet;
-    src: url(../fonts/JetBrainsMono-#{$suffix}.woff2);
-    font-weight: $weight;
+    font-family: Vollkorn;
+    src: url(../fonts/#{$file}.woff2);
+    font-weight: 400 900;
+    font-style: $style;
     font-display: swap;
   }
-  @each $style, $file in (normal: $suffix, italic: $italic) {
-    @font-face {
-      font-family: Quattro;
-      src: url(../fonts/iAWriterQuattroS-#{$file}.woff2);
-      font-weight: $weight;
-      font-style: $style;
-      font-display: swap;
-    }
-  }
+}
+@font-face {
+  font-family: "Departure Mono";
+  src: url(../fonts/DepartureMono.woff2);
+  font-display: swap;
 }
 
 // Press
@@ -36,6 +26,8 @@
   color-scheme: light;
   background: var(--ground);
   color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   --ground: #fff;
   --ink: #101013;
   --cell: #e6e6e8;
@@ -46,9 +38,11 @@
   --color: #ae0022;
   --print: #ff2541;
   --stock: #fff;
-  --unit: clamp(13px, 1.02vw, 17px);
+  --serif: Vollkorn, Georgia, serif;
+  --mono: "Departure Mono", ui-monospace, monospace;
+  --unit: .9375rem;
   --thin: 1px solid var(--ink);
-  --label-face: 700 var(--unit)/1.2 Jet, monospace;
+  --label-face: 400 var(--unit)/1.25 var(--mono);
   --rail-height: clamp(43px, 3.75vw, 64px);
 }
 
@@ -76,9 +70,8 @@
 * { box-sizing: border-box }
 body, h1, h2, h3, p, blockquote, figure { margin: 0 }
 body {
-  font-family: Archivo, "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--serif);
   text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
 }
 a, button { color: inherit; text-decoration: none }
 button {
@@ -121,12 +114,11 @@ button {
 }
 .masthead {
   justify-content: space-between;
-  font: 850 clamp(21px,2vw,36px)/1 Archivo, sans-serif;
+  font: 850 clamp(1.5rem,2.1vw,2.25rem)/1 var(--serif);
   padding: clamp(13px,1.15vw,20px) 0;
-  letter-spacing: -.055em;
   border-bottom: 2px solid;
 }
-.brand { gap: .42em }
+.brand { gap: .42em; letter-spacing: -.02em }
 .mark {
   width: 1.05em;
   height: 1.05em;
@@ -137,7 +129,6 @@ button {
 }
 .links, .social, .newer, .transport, .stamp, .replay-title {
   font: var(--label-face);
-  letter-spacing: -.025em;
   text-transform: uppercase;
 }
 .links { gap: 2em }
@@ -153,13 +144,13 @@ footer {
   align-items: baseline;
   padding: 1.25em 0;
   gap: 1em;
-  font: 680 clamp(18px,1.85vw,32px)/1.04 Archivo,sans-serif;
-  letter-spacing: -.045em;
+  font: 850 clamp(1.125rem,1.85vw,2rem)/1.04 var(--serif);
+  letter-spacing: -.02em;
   border-top: clamp(4px,.48vw,8px) solid;
 }
 footer a:first-child { white-space: nowrap }
 footer a + a { text-align: right; overflow-wrap: anywhere }
-.social { display: flex; flex-wrap: wrap; gap: 1em 2em }
+.social { display: flex; flex-wrap: wrap; gap: 1em 2em; letter-spacing: .04em }
 
 .edit-cells {
   display: block;
@@ -194,7 +185,7 @@ footer a + a { text-align: right; overflow-wrap: anywhere }
     width: max-content;
     max-width: min(88vw, 34em);
     text-align: left;
-    font: 13px/1.4 Jet,monospace;
+    font: .8125rem/1.4 var(--mono);
     letter-spacing: normal;
     color: var(--ground);
     background: var(--ink);
@@ -219,11 +210,20 @@ footer a + a { text-align: right; overflow-wrap: anywhere }
 }
 
 @media (max-width:760px) {
-  :root { --unit: clamp(11px,2.9vw,14px) }
+  :root { --unit: .875rem }
   .press, .reader { width: 92% }
-  .masthead { font-size: clamp(16px,4.8vw,23px); padding-block: 20px }
-  .links { gap: 1.35em }
-  footer { font-size: 16px }
+  .masthead { font-size: clamp(1rem,4.8vw,1.4375rem); padding-block: 20px }
+  .links { font-size: .8125rem; gap: .8em }
+  footer { font-size: 1rem; line-height: 1.2; flex-wrap: wrap }
+  footer a + a { margin-left: auto }
+}
+@media (max-width:365px) {
+  .masthead { font-size: .94rem }
+  .brand { gap: .34em }
+}
+@media (max-width:350px) {
+  .masthead { font-size: .9rem }
+  .links { font-size: .75rem }
 }
 
 @media print, (forced-colors:active) {
