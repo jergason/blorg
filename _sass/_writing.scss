@@ -16,7 +16,7 @@
   }
   position: relative;
 }
-#name { font: 850 10vw/.95 var(--serif); letter-spacing: -.02em }
+#name { font: 700 10vw/.95 var(--heading); letter-spacing: -.01em }
 .transport {
   grid-area: 2/1;
   display: flex;
@@ -57,6 +57,7 @@
   left: 0;
   top: 1.8vw;
   width: 12.16%;
+  font-family: var(--heading);
   font-size: clamp(22px,3vw,48px);
 }
 .row {
@@ -72,11 +73,11 @@
   grid-template-columns: 8fr minmax(0,68fr) 5fr;
   align-items: baseline;
   padding: .42em 0 .45em;
-  font: 850 clamp(1.875rem,3.3vw,3.625rem)/1.1 var(--serif);
-  letter-spacing: -.02em;
+  font: 700 clamp(2.125rem,3.65vw,4rem)/1.1 var(--heading);
+  letter-spacing: -.01em;
 
   :is(time,span,q) { padding-left: 1.15vw }
-  time { grid-area: 1/1; font: var(--label-face); letter-spacing: normal; white-space: nowrap }
+  time { grid-area: 1/1; font: var(--label-face); letter-spacing: .02em; white-space: nowrap }
   span { grid-area: 1/2; padding-right: .6em; text-wrap: balance; hyphens: auto; overflow-wrap: anywhere }
   &:has(q) span { font-size: 1.42em }
   q {
@@ -166,7 +167,7 @@
     grid-template-columns: minmax(0,1fr) 1.2em;
     border-left: 0;
     padding: .52em 0;
-    font-size: clamp(1.625rem,7.3vw,2.125rem);
+    font-size: clamp(1.75rem,7.6vw,2.375rem);
     line-height: 1.17;
     :is(time,span,q) { padding-left: 0 }
     time { margin-bottom: 7px }

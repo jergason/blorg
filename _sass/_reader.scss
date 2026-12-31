@@ -15,8 +15,8 @@
   min-height: calc(var(--unit) * 7);
 }
 #post-title {
-  font: 850 clamp(2.5rem,7vw,7.75rem)/1.1 var(--serif);
-  letter-spacing: -.02em;
+  font: 700 clamp(2.5rem,7vw,7.75rem)/1.1 var(--heading);
+  letter-spacing: -.01em;
   overflow-wrap: anywhere;
 }
 .replay-title {
@@ -35,7 +35,7 @@
   grid-area: 2/2;
   min-width: 0;
   width: 100%;
-  max-width: 31em;
+  max-width: 33em;
   margin-top: 3.2vw;
   font-size: clamp(1.25rem,1.62vw,1.625rem);
   line-height: 1.55;
@@ -46,7 +46,7 @@
   :is(h1,h2,h3,h4,h5,h6) {
     margin: 1.65em 0 .6em;
     text-wrap: balance;
-    font: 850 1.66em/1.2 var(--serif);
+    font: 700 1.66em/1.2 var(--heading);
     letter-spacing: -.012em;
   }
   h3 { font-size: 1.26em }

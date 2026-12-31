@@ -6,19 +6,19 @@
 @use "machines";
 @use "appearance";
 
-@each $style, $file in (normal: Vollkorn, italic: Vollkorn-Italic) {
+@each $family, $file, $weight, $style in
+  ("Barlow Condensed", BarlowCondensed-Bold, 700, normal),
+  (Literata, Literata, 200 900, normal),
+  (Literata, Literata-Italic, 200 900, italic),
+  ("B612 Mono", B612Mono-Regular, 400, normal),
+  ("B612 Mono", B612Mono-Bold, 700, normal) {
   @font-face {
-    font-family: Vollkorn;
+    font-family: $family;
     src: url(../fonts/#{$file}.woff2);
-    font-weight: 400 900;
+    font-weight: $weight;
     font-style: $style;
     font-display: swap;
   }
-}
-@font-face {
-  font-family: "Departure Mono";
-  src: url(../fonts/DepartureMono.woff2);
-  font-display: swap;
 }
 
 // Press
@@ -38,11 +38,12 @@
   --color: #ae0022;
   --print: #ff2541;
   --stock: #fff;
-  --serif: Vollkorn, Georgia, serif;
-  --mono: "Departure Mono", ui-monospace, monospace;
-  --unit: .9375rem;
+  --heading: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+  --serif: Literata, Georgia, serif;
+  --mono: "B612 Mono", ui-monospace, monospace;
+  --unit: clamp(.8125rem, 1.02vw, 1.0625rem);
   --thin: 1px solid var(--ink);
-  --label-face: 400 var(--unit)/1.25 var(--mono);
+  --label-face: 700 var(--unit)/1.25 var(--mono);
   --rail-height: clamp(43px, 3.75vw, 64px);
 }
 
@@ -114,11 +115,11 @@ button {
 }
 .masthead {
   justify-content: space-between;
-  font: 850 clamp(1.5rem,2.1vw,2.25rem)/1 var(--serif);
+  font: 700 clamp(1.625rem,2.3vw,2.45rem)/1 var(--heading);
   padding: clamp(13px,1.15vw,20px) 0;
   border-bottom: 2px solid;
 }
-.brand { gap: .42em; letter-spacing: -.02em }
+.brand { gap: .42em; letter-spacing: -.01em }
 .mark {
   width: 1.05em;
   height: 1.05em;
@@ -129,9 +130,10 @@ button {
 }
 .links, .social, .newer, .transport, .stamp, .replay-title {
   font: var(--label-face);
+  letter-spacing: .04em;
   text-transform: uppercase;
 }
-.links { gap: 2em }
+.links { gap: 2em; letter-spacing: .05em }
 .links a { padding: .45em 0 }
 .links .arrow { width: .86em; margin-left: .16em; transform: rotate(-45deg); stroke-width: 3 }
 [aria-current], :is(.links,.social,footer) a:hover, .newer:hover {
@@ -144,13 +146,14 @@ footer {
   align-items: baseline;
   padding: 1.25em 0;
   gap: 1em;
-  font: 850 clamp(1.125rem,1.85vw,2rem)/1.04 var(--serif);
-  letter-spacing: -.02em;
+  font: 700 clamp(1.125rem,1.85vw,2rem)/1.04 var(--heading);
+  letter-spacing: -.01em;
   border-top: clamp(4px,.48vw,8px) solid;
 }
 footer a:first-child { white-space: nowrap }
 footer a + a { text-align: right; overflow-wrap: anywhere }
-.social { display: flex; flex-wrap: wrap; gap: 1em 2em; letter-spacing: .04em }
+footer strong { font-weight: inherit }
+.social { display: flex; flex-wrap: wrap; gap: 1em 2em }
 
 .edit-cells {
   display: block;
@@ -210,20 +213,19 @@ footer a + a { text-align: right; overflow-wrap: anywhere }
 }
 
 @media (max-width:760px) {
-  :root { --unit: .875rem }
+  :root { --unit: .75rem }
   .press, .reader { width: 92% }
-  .masthead { font-size: clamp(1rem,4.8vw,1.4375rem); padding-block: 20px }
-  .links { font-size: .8125rem; gap: .8em }
+  .masthead { font-size: clamp(1.125rem,5vw,1.625rem); padding-block: 20px }
+  .links { gap: 1.35em }
   footer { font-size: 1rem; line-height: 1.2; flex-wrap: wrap }
   footer a + a { margin-left: auto }
 }
-@media (max-width:365px) {
-  .masthead { font-size: .94rem }
-  .brand { gap: .34em }
+@media (max-width:430px) {
+  .links { gap: 1.18em }
 }
-@media (max-width:350px) {
-  .masthead { font-size: .9rem }
-  .links { font-size: .75rem }
+@media (max-width:365px) {
+  .brand { gap: .34em }
+  .links { gap: .75em; letter-spacing: normal }
 }
 
 @media print, (forced-colors:active) {
