@@ -7,6 +7,12 @@ pullquote: "There are possibilities I do not consider because I still have embed
 description: "Software development is changing, and it will keep changing. I think we can still find fulfillment and richness and meaning and employment despite that change."
 ---
 
+_This is an edited version of [a talk](https://www.youtube.com/watch?v=eULdnvFR8-o) I gave on September 18th, 2026, at the [UtahJS Conference](https://utahjs.com/conference/). I've always wanted to write up my talks and have never pulled it off. Thanks to robots, now I can!_
+
+_I used AI to research and find sources for the talk, but wrote all the words myself. AI helped with the slides._
+
+# The Talk
+
 <!-- slide: stage -->
 
 [Welcome to UtahJS!](https://www.youtube.com/watch?v=eULdnvFR8-o&t=150s) Are you ready to hear about CUTTING EDGE TECHNOLOGY, the wonders of AI, the outrageous things you can do in browsers now? ARE YOU READY TO PARTYYYYYYYYYYYY? YEAH
@@ -41,7 +47,7 @@ The need for water power centralized spinning from homes in to factories, and ba
 
 Well, now spinning was way more efficient, faster, and cheaper. Yarn was abundant. Demand for weavers BOOMED.
 
-*[Estimated British cotton handloom weavers](https://nyuad.nyu.edu/content/dam/nyuad/academics/divisions/social-science/working-papers/2017/0004.pdf#page=18)*
+_[Estimated British cotton handloom weavers](https://nyuad.nyu.edu/content/dam/nyuad/academics/divisions/social-science/working-papers/2017/0004.pdf#page=18)_
 
 {% include handloom-weavers.svg %}
 
@@ -155,7 +161,7 @@ What happens when fabric becomes cheaper? You get [cool stuff like this](https:/
 
 <!-- slide: wrapped -->
 
-*[Christo and Jeanne-Claude · Wrapped Reichstag · 1995](https://www.bundestag.de/dokumente/textarchiv/1994-02-25-christo-215814)*
+_[Christo and Jeanne-Claude · Wrapped Reichstag · 1995](https://www.bundestag.de/dokumente/textarchiv/1994-02-25-christo-215814)_
 
 It changes your relationship with the building - look at how alien it looks, this thing you might walk by every day if you live there. Look at how you notice the shapes and lines more. That is rad!
 
